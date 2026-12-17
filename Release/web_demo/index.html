@@ -67,6 +67,9 @@
             --c7: #53528a; --c7-bg: #e8e8f3;
             --c8: #725180; --c8-bg: #efe8f2;
             --c9: #8a4f6b; --c9-bg: #f4e7ee;
+            --c10: #2f7275; --c10-bg: #e1f0f0;
+            --c11: #6b7330; --c11-bg: #eef0df;
+            --c12: #8a5646; --c12-bg: #f4e9e4;
         }
 
         [data-theme="dark"] {
@@ -123,6 +126,9 @@
             --c7: #9897cc; --c7-bg: #222230;
             --c8: #b592c4; --c8-bg: #2a212e;
             --c9: #c78ba7; --c9-bg: #2e2027;
+            --c10: #72b6ba; --c10-bg: #1b2b2c;
+            --c11: #b5be74; --c11-bg: #282a1c;
+            --c12: #c99280; --c12-bg: #2e221e;
         }
 
         * {
@@ -1002,23 +1008,70 @@
             margin-top: 0.45rem;
         }
 
+        .mode-diff-row.needs-choice {
+            animation: shake 0.32s ease;
+        }
+
+        .mode-diff-row.needs-choice .mode-diff-pill {
+            border-color: var(--danger);
+        }
+
         .mode-diff-pill {
-            padding: 0.4rem 0.35rem;
+            padding: 0.4rem 0.25rem;
             border-radius: 9999px;
             border: 1px solid var(--border-thin);
             background: var(--bg-elevated);
             color: var(--text-main);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
         }
 
         .mode-diff-pill:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent);
+        }
+
+        .mode-diff-pill.selected {
             background: var(--accent);
             color: var(--accent-contrast);
             border-color: var(--accent);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-1px);
+        }
+
+        .mode-diff-hint {
+            margin-top: 0.42rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-align: center;
+            min-height: 1.05rem;
+            transition: color 0.15s ease;
+        }
+
+        .mode-diff-hint.is-ready {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .mode-diff-hint.is-error {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .menu-pill-btn.is-locked {
+            opacity: 0.52;
+            cursor: not-allowed;
+            filter: saturate(0.7);
+        }
+
+        .menu-pill-btn.is-locked:hover {
+            transform: none;
+            box-shadow: none;
         }
 
         .mode-tags-row {
@@ -1540,6 +1593,17 @@
             background: var(--border-thick);
             border: 2.5px solid var(--border-thick);
             contain: layout paint;
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+
+        .board-container.board-large {
+            width: min(540px, 56vh, 94vw);
+            height: min(540px, 56vh, 94vw);
+        }
+
+        .game-meta-wrap.board-large-width,
+        .board-controls.board-large-width {
+            max-width: 540px;
         }
 
         #sudoku-grid {
@@ -1552,9 +1616,15 @@
             z-index: 1;
         }
 
-        .grid-9x9 { grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); }
         .grid-4x4 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
+        .grid-5x5 { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); }
         .grid-6x6 { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); }
+        .grid-7x7 { grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(7, 1fr); }
+        .grid-8x8 { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }
+        .grid-9x9 { grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); }
+        .grid-10x10 { grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); }
+        .grid-11x11 { grid-template-columns: repeat(11, 1fr); grid-template-rows: repeat(11, 1fr); }
+        .grid-12x12 { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr); }
 
         #edge-svg-overlay {
             position: absolute;
@@ -1574,14 +1644,22 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            font-size: 1.55rem;
+            font-size: 1.48rem;
             font-weight: 600;
             cursor: pointer;
+            overflow: hidden;
             transition: background-color 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
         }
 
         .grid-4x4 .cell { font-size: 2.15rem; }
+        .grid-5x5 .cell { font-size: 1.9rem; }
         .grid-6x6 .cell { font-size: 1.75rem; }
+        .grid-7x7 .cell { font-size: 1.62rem; }
+        .grid-8x8 .cell { font-size: 1.54rem; }
+        .grid-9x9 .cell { font-size: 1.46rem; }
+        .grid-10x10 .cell { font-size: 1.2rem; }
+        .grid-11x11 .cell { font-size: 1.08rem; }
+        .grid-12x12 .cell { font-size: 0.98rem; }
 
         .cell.precolored {
             font-weight: 800;
@@ -1694,93 +1772,102 @@
             75% { transform: translateX(3px); }
         }
 
-        /* Thick Box Borders for 9x9 */
-        .grid-9x9 .cell:nth-child(3n) { border-right: 2px solid var(--border-box); }
-        .grid-9x9 .cell:nth-child(9n) { border-right: none; }
-        .grid-9x9 .cell:nth-child(n+19):nth-child(-n+27),
-        .grid-9x9 .cell:nth-child(n+46):nth-child(-n+54) {
-            border-bottom: 2px solid var(--border-box);
+        /* Dynamic Thick Box Borders (works for any N = boxRows x boxCols) */
+        .cell.box-border-right { border-right: 2px solid var(--border-box); }
+        .cell.box-border-bottom { border-bottom: 2px solid var(--border-box); }
+
+        /* Non-overlapping Cell Sub-Layout for Inspector Mode (Sat Badge + Candidates/Notes) */
+        .cell.cell-empty-layout {
+            justify-content: flex-start;
+            align-items: stretch;
         }
 
-        /* Thick Box Borders for 4x4 */
-        .grid-4x4 .cell:nth-child(2n) { border-right: 2px solid var(--border-box); }
-        .grid-4x4 .cell:nth-child(4n) { border-right: none; }
-        .grid-4x4 .cell:nth-child(n+5):nth-child(-n+8) { border-bottom: 2px solid var(--border-box); }
-
-        /* Thick Box Borders for 6x6 */
-        .grid-6x6 .cell:nth-child(3n) { border-right: 2px solid var(--border-box); }
-        .grid-6x6 .cell:nth-child(6n) { border-right: none; }
-        .grid-6x6 .cell:nth-child(n+13):nth-child(-n+18),
-        .grid-6x6 .cell:nth-child(n+25):nth-child(-n+30) {
-            border-bottom: 2px solid var(--border-box);
-        }
-
-        /* Diagonal Markers */
-        .cell.is-diagonal::after {
-            content: '';
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--warning);
-            opacity: 0.55;
-        }
-
-        /* Saturation Degree Badge in Inspector Mode */
-        .sat-badge {
-            position: absolute;
-            top: 2px;
-            right: 3px;
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            font-weight: 700;
-            padding: 1px 3px;
-            border-radius: 3px;
-            background: var(--bg-secondary);
-            color: var(--text-muted);
-            line-height: 1;
+        .cell-sat-row {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 1px 2px 0;
+            flex-shrink: 0;
             pointer-events: none;
         }
 
-        /* Mini candidate grid */
+        /* Saturation Degree Badge in Inspector Mode (Strictly separated from candidates) */
+        .sat-badge {
+            font-family: var(--font-mono);
+            font-size: 0.54rem;
+            font-weight: 700;
+            padding: 1px 3px;
+            border-radius: 3px;
+            background: var(--info-soft-bg);
+            color: var(--info-soft);
+            border: 1px solid rgba(63, 88, 115, 0.22);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .sat-badge {
+            border-color: rgba(143, 176, 212, 0.25);
+        }
+
+        .cell-body-area {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1px 2px 2px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Mini candidate list (số gợi ý điền vào ô) - sits strictly inside .cell-body-area */
         .domain-grid {
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            right: 2px;
-            bottom: 2px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
+            width: 100%;
+            max-height: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            align-content: center;
+            gap: 1px 3px;
             pointer-events: none;
         }
 
         .domain-item {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.6rem;
-            color: var(--text-muted);
-            font-weight: 600;
+            color: var(--text-main);
+            opacity: 0.72;
+            font-weight: 700;
             line-height: 1;
         }
 
+        .domain-grid.is-single .domain-item {
+            font-size: 0.76rem;
+            color: var(--success);
+            opacity: 1;
+        }
+
         .corner-notes-grid {
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            right: 2px;
-            bottom: 2px;
+            width: 100%;
+            height: 100%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: repeat(3, 1fr);
             pointer-events: none;
         }
 
+        .corner-notes-grid.notes-cols-2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+        .corner-notes-grid.notes-cols-3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+        .corner-notes-grid.notes-cols-4 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+
         .corner-note-digit {
-            font-size: 0.62rem;
+            font-size: 0.58rem;
             font-weight: 700;
             color: var(--text-user);
             display: flex;
@@ -1790,15 +1877,67 @@
         }
 
         .center-notes-text {
-            position: absolute;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 700;
             color: var(--text-muted);
             pointer-events: none;
             letter-spacing: 0.5px;
             text-align: center;
-            max-width: 90%;
+            max-width: 92%;
             word-break: break-all;
+            line-height: 1.1;
+        }
+
+        /* Compact scaling for larger grids (10x10 - 12x12) */
+        .grid-10x10 .cell-sat-row,
+        .grid-11x11 .cell-sat-row,
+        .grid-12x12 .cell-sat-row {
+            padding: 1px 1px 0;
+        }
+        .grid-10x10 .sat-badge,
+        .grid-11x11 .sat-badge,
+        .grid-12x12 .sat-badge {
+            font-size: 0.42rem;
+            padding: 0.5px 2px;
+            border: none;
+            line-height: 1;
+        }
+        .grid-10x10 .cell-body-area,
+        .grid-11x11 .cell-body-area,
+        .grid-12x12 .cell-body-area {
+            padding: 0 1px 1px;
+        }
+        .grid-10x10 .domain-grid,
+        .grid-11x11 .domain-grid,
+        .grid-12x12 .domain-grid {
+            gap: 0px 2px;
+        }
+        .grid-10x10 .domain-item,
+        .grid-11x11 .domain-item,
+        .grid-12x12 .domain-item {
+            font-size: 0.42rem;
+            line-height: 0.92;
+        }
+        .grid-10x10 .domain-grid.is-single .domain-item,
+        .grid-11x11 .domain-grid.is-single .domain-item,
+        .grid-12x12 .domain-grid.is-single .domain-item {
+            font-size: 0.54rem;
+        }
+        .grid-10x10 .corner-note-digit,
+        .grid-11x11 .corner-note-digit,
+        .grid-12x12 .corner-note-digit {
+            font-size: 0.42rem;
+        }
+        .grid-4x4 .sat-badge,
+        .grid-5x5 .sat-badge,
+        .grid-6x6 .sat-badge {
+            font-size: 0.62rem;
+            padding: 1px 4px;
+        }
+        .grid-4x4 .domain-item,
+        .grid-5x5 .domain-item,
+        .grid-6x6 .domain-item {
+            font-size: 0.78rem;
         }
 
         /* Controls under board */
@@ -1881,11 +2020,26 @@
         .numpad {
             display: grid;
             grid-template-columns: repeat(9, 1fr);
-            gap: 0.38rem;
+            gap: 0.36rem;
         }
 
         .numpad.numpad-4 { grid-template-columns: repeat(4, 1fr); }
+        .numpad.numpad-5 { grid-template-columns: repeat(5, 1fr); }
         .numpad.numpad-6 { grid-template-columns: repeat(6, 1fr); }
+        .numpad.numpad-7 { grid-template-columns: repeat(7, 1fr); }
+        .numpad.numpad-8 { grid-template-columns: repeat(8, 1fr); }
+        .numpad.numpad-9 { grid-template-columns: repeat(9, 1fr); }
+        .numpad.numpad-10 { grid-template-columns: repeat(5, 1fr); }
+        .numpad.numpad-11,
+        .numpad.numpad-12 { grid-template-columns: repeat(6, 1fr); }
+
+        .numpad.numpad-10 .numpad-btn,
+        .numpad.numpad-11 .numpad-btn,
+        .numpad.numpad-12 .numpad-btn {
+            height: 40px;
+            font-size: 1.05rem;
+            padding-bottom: 5px;
+        }
 
         .numpad-btn {
             height: 50px;
@@ -2068,21 +2222,149 @@
             transform: scale(1.05);
         }
 
-        /* Difficulty Evaluation Meter */
+        /* Custom Board Size Selector Panel */
+        .custom-size-panel {
+            margin-top: 0.55rem;
+            padding: 0.65rem;
+            border-radius: 0.55rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-thin);
+            display: none;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .custom-size-panel.open {
+            display: flex;
+        }
+
+        .custom-size-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .custom-size-input {
+            width: 68px;
+            padding: 0.34rem 0.5rem;
+            border-radius: 0.4rem;
+            border: 1px solid var(--border-thin);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .custom-size-chips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.3rem;
+        }
+
+        .custom-size-chip {
+            padding: 0.28rem 0.25rem;
+            border-radius: 0.38rem;
+            border: 1px solid var(--border-thin);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .custom-size-chip:hover {
+            border-color: var(--accent);
+        }
+
+        .custom-size-chip.active {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
+        }
+
+        .custom-size-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .custom-size-error {
+            font-size: 0.7rem;
+            color: var(--danger);
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Difficulty Evaluation Meter (4-Tier Calibrated Bar) */
         .diff-meter {
-            height: 8px;
+            position: relative;
+            height: 10px;
             width: 100%;
             background: var(--bg-secondary);
             border-radius: 9999px;
             overflow: hidden;
-            margin: 0.5rem 0;
+            margin: 0.5rem 0 0.25rem;
+            border: 1px solid var(--border-thin);
+        }
+
+        .diff-meter::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                transparent 24.6%, rgba(128, 128, 128, 0.32) 24.6%, rgba(128, 128, 128, 0.32) 25.4%, transparent 25.4%,
+                transparent 49.6%, rgba(128, 128, 128, 0.32) 49.6%, rgba(128, 128, 128, 0.32) 50.4%, transparent 50.4%,
+                transparent 74.6%, rgba(128, 128, 128, 0.32) 74.6%, rgba(128, 128, 128, 0.32) 75.4%, transparent 75.4%
+            );
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .diff-target-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            background: rgba(63, 88, 115, 0.18);
+            border-left: 1.5px dashed var(--accent-soft);
+            border-right: 1.5px dashed var(--accent-soft);
+            pointer-events: none;
+            z-index: 1;
+            transition: left 0.25s ease, width 0.25s ease;
         }
 
         .diff-meter-fill {
+            position: relative;
+            z-index: 2;
             height: 100%;
-            background: linear-gradient(90deg, var(--success), var(--warning), var(--danger));
             border-radius: 9999px;
-            transition: width 0.3s ease;
+            background: var(--success);
+            transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+        }
+
+        .diff-meter-fill.tier-easy { background: var(--success); }
+        .diff-meter-fill.tier-medium { background: var(--warning); }
+        .diff-meter-fill.tier-hard { background: #c25e1a; }
+        .diff-meter-fill.tier-expert { background: var(--danger); }
+        [data-theme="dark"] .diff-meter-fill.tier-hard { background: #dfa16b; }
+
+        .diff-scale-labels {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .diff-scale-labels span.active-tier {
+            color: var(--text-main);
+            font-weight: 700;
         }
 
         /* Step by Step visualizer controls */
@@ -2675,14 +2957,15 @@
                             <p>Giao diện tinh gọn, không xao nhãng, tập trung hoàn toàn vào suy luận logic.</p>
                         </div>
                         <div>
-                            <div class="mode-diff-row">
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'easy')">Dễ</button>
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'medium')">Vừa</button>
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'hard')">Khó</button>
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'expert')">Siêu khó</button>
+                            <div class="mode-diff-row" id="mode-classic-diff-row">
+                                <button type="button" class="mode-diff-pill" data-diff="easy" onclick="selectClassicMenuDifficulty('easy')">Dễ</button>
+                                <button type="button" class="mode-diff-pill" data-diff="medium" onclick="selectClassicMenuDifficulty('medium')">Vừa</button>
+                                <button type="button" class="mode-diff-pill" data-diff="hard" onclick="selectClassicMenuDifficulty('hard')">Khó</button>
+                                <button type="button" class="mode-diff-pill" data-diff="expert" onclick="selectClassicMenuDifficulty('expert')">Chuyên gia</button>
                             </div>
-                            <button class="menu-pill-btn primary" style="margin-top:0.75rem; padding:0.72rem 1.2rem; font-size:0.86rem;" onclick="enterGameMode('classic')">
-                                <span>Vào chơi ngay</span>
+                            <div class="mode-diff-hint" id="mode-classic-diff-hint">Vui lòng chọn độ khó trước khi vào chơi</div>
+                            <button type="button" id="btn-start-classic-mode" class="menu-pill-btn primary is-locked" style="margin-top:0.5rem; padding:0.72rem 1.2rem; font-size:0.86rem;" onclick="startClassicModeFromMenu()" aria-disabled="true">
+                                <span id="btn-start-classic-label">Vào chơi ngay</span>
                                 <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </button>
                         </div>
@@ -2783,10 +3066,27 @@
                         <span>Kích Thước Bàn Cờ</span>
                     </div>
                     <div class="segmented-control" style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center;">
-                        <button id="var-9x9" class="active" onclick="switchVariant('9x9')">9×9</button>
                         <button id="var-4x4" onclick="switchVariant('4x4')">4×4</button>
                         <button id="var-6x6" onclick="switchVariant('6x6')">6×6</button>
-                        <button id="var-diag" onclick="switchVariant('9x9_diagonal')">9×9 ✕</button>
+                        <button id="var-9x9" class="active" onclick="switchVariant('9x9')">9×9</button>
+                        <button id="var-custom" onclick="toggleCustomSizePanel('sidebar')">Tùy chọn</button>
+                    </div>
+                    <div class="custom-size-panel" id="sidebar-custom-size-panel">
+                        <div class="custom-size-input-row">
+                            <input type="number" id="sidebar-custom-size-input" class="custom-size-input" min="4" max="12" value="9" oninput="previewCustomSizeInfo('sidebar')" onkeydown="if(event.key==='Enter') applyCustomBoardSize('sidebar')">
+                            <span style="font-size:0.76rem; font-weight:700; color:var(--text-muted);">× N</span>
+                            <button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="applyCustomBoardSize('sidebar')">Áp dụng</button>
+                        </div>
+                        <div class="custom-size-chips">
+                            <button type="button" class="custom-size-chip" data-size="4" onclick="applyCustomBoardSizePreset(4, 'sidebar')">4×4</button>
+                            <button type="button" class="custom-size-chip" data-size="6" onclick="applyCustomBoardSizePreset(6, 'sidebar')">6×6</button>
+                            <button type="button" class="custom-size-chip" data-size="8" onclick="applyCustomBoardSizePreset(8, 'sidebar')">8×8</button>
+                            <button type="button" class="custom-size-chip" data-size="9" onclick="applyCustomBoardSizePreset(9, 'sidebar')">9×9</button>
+                            <button type="button" class="custom-size-chip" data-size="10" onclick="applyCustomBoardSizePreset(10, 'sidebar')">10×10</button>
+                            <button type="button" class="custom-size-chip" data-size="12" onclick="applyCustomBoardSizePreset(12, 'sidebar')">12×12</button>
+                        </div>
+                        <div class="custom-size-meta" id="sidebar-custom-size-meta">Khối 3×3 · 81 ô (Hỗ trợ 4×4 – 12×12)</div>
+                        <div class="custom-size-error" id="sidebar-custom-size-error"></div>
                     </div>
 
                     <div class="algo-only" style="margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--border-thin);">
@@ -2795,7 +3095,7 @@
                             <button class="btn btn-sm" onclick="loadNextCuratedPuzzle('easy')">Dễ</button>
                             <button class="btn btn-sm" onclick="loadNextCuratedPuzzle('medium')">Vừa</button>
                             <button class="btn btn-sm" onclick="loadNextCuratedPuzzle('hard')">Khó</button>
-                            <button class="btn btn-sm" onclick="loadNextCuratedPuzzle('expert')">Siêu khó</button>
+                            <button class="btn btn-sm" onclick="loadNextCuratedPuzzle('expert')">Chuyên gia</button>
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem;">
                             <button class="btn btn-sm btn-soft" onclick="openPuzzleLibraryModal()">Kho 40 đề</button>
@@ -2815,11 +3115,11 @@
                             <button class="target-diff-btn" data-diff="easy" onclick="setCustomTargetDifficulty('easy')">Dễ</button>
                             <button class="target-diff-btn active" data-diff="medium" onclick="setCustomTargetDifficulty('medium')">Vừa</button>
                             <button class="target-diff-btn" data-diff="hard" onclick="setCustomTargetDifficulty('hard')">Khó</button>
-                            <button class="target-diff-btn" data-diff="expert" onclick="setCustomTargetDifficulty('expert')">Siêu khó</button>
+                            <button class="target-diff-btn" data-diff="expert" onclick="setCustomTargetDifficulty('expert')">Chuyên gia</button>
                         </div>
                     </div>
                     <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.45; margin-bottom:0.65rem;">
-                        Nhấp ô và gõ <b>1–9</b> để đặt số đề bài, <b>0</b> hoặc <b>Del</b> để xóa.
+                        Nhấp ô và chọn số <b id="custom-input-range-label">1–9</b> để đặt số đề bài, <b>0</b> hoặc <b>Del</b> để xóa.
                     </div>
                     <div style="display:flex; flex-direction:column; gap:0.42rem;">
                         <button class="btn btn-sm btn-primary" onclick="calibrateCustomBoardToTargetDifficulty()" title="Tự điều chỉnh số cho sẵn để độ khó đánh giá khớp độ khó mục tiêu và giữ 1 nghiệm duy nhất">⚖️ Cân Chỉnh Khớp Độ Khó</button>
@@ -2899,15 +3199,22 @@
                         <span>Độ Khó Ván Cờ</span>
                         <span id="eval-score" style="font-family:var(--font-mono); font-size:0.78rem;">-- / 100</span>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:0.3rem;">
-                        <span style="color:var(--text-muted);">Đánh giá:</span>
-                        <strong id="eval-level">--</strong>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:0.25rem;">
+                        <span style="color:var(--text-muted);">Mức đánh giá:</span>
+                        <span id="eval-level" class="status-badge badge-medium">--</span>
                     </div>
                     <div class="diff-meter">
-                        <div class="diff-meter-fill" id="diff-meter-fill" style="width: 30%;"></div>
+                        <div class="diff-meter-fill tier-medium" id="diff-meter-fill" style="width: 0%;"></div>
                     </div>
-                    <div style="font-size: 0.72rem; color: var(--text-muted); display:flex; justify-content:space-between; margin-top:0.35rem;">
-                        <span>Suy luận thẳng: <b id="eval-straight">--%</b></span>
+                    <div class="diff-scale-labels" id="eval-scale-labels">
+                        <span data-tier="easy">Dễ</span>
+                        <span data-tier="medium">Vừa</span>
+                        <span data-tier="hard">Khó</span>
+                        <span data-tier="expert">Chuyên gia</span>
+                    </div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); display:flex; justify-content:space-between; margin-top:0.35rem; gap:0.4rem;">
+                        <span>Số cho sẵn: <b id="eval-clues">--</b></span>
+                        <span>Suy luận: <b id="eval-straight">--%</b></span>
                         <span>Quay lui: <b id="eval-backtracks">--</b></span>
                     </div>
                 </div>
@@ -3074,8 +3381,15 @@
                             <span style="color:var(--text-muted); font-weight:600;">Mục tiêu: <strong id="custom-target-label" style="color:var(--text-main);">Vừa</strong></span>
                             <span class="sync-pill sync-idle" id="custom-sync-pill">Chờ đề chuẩn</span>
                         </div>
-                        <div class="diff-meter" style="margin:0.35rem 0;">
-                            <div class="diff-meter-fill" id="custom-diff-meter-fill" style="width: 0%;"></div>
+                        <div class="diff-meter" style="margin:0.35rem 0 0.2rem;">
+                            <div class="diff-target-zone" id="custom-diff-target-zone" style="left: 25%; width: 25%;"></div>
+                            <div class="diff-meter-fill tier-medium" id="custom-diff-meter-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="diff-scale-labels" id="custom-scale-labels" style="margin-bottom:0.25rem;">
+                            <span data-tier="easy">Dễ</span>
+                            <span data-tier="medium">Vừa</span>
+                            <span data-tier="hard">Khó</span>
+                            <span data-tier="expert">Chuyên gia</span>
                         </div>
                         <div class="custom-diff-sync-row" style="font-size:0.71rem; color:var(--text-muted);">
                             <span id="custom-sync-detail">Chọn độ khó mục tiêu và nhập số để đồng bộ đánh giá.</span>
@@ -3188,17 +3502,34 @@
                         <button class="picker-choice-btn" onclick="startNewFromPicker('easy')">Dễ</button>
                         <button class="picker-choice-btn" onclick="startNewFromPicker('medium')">Vừa</button>
                         <button class="picker-choice-btn" onclick="startNewFromPicker('hard')">Khó</button>
-                        <button class="picker-choice-btn" onclick="startNewFromPicker('expert')">Siêu khó</button>
+                        <button class="picker-choice-btn" onclick="startNewFromPicker('expert')">Chuyên gia</button>
                     </div>
                 </div>
 
                 <div class="picker-section">
                     <div class="picker-label">Kích thước lưới</div>
                     <div class="picker-grid-4">
-                        <button class="picker-choice-btn" id="picker-var-9x9" onclick="switchVariantFromPicker('9x9')">9×9</button>
                         <button class="picker-choice-btn" id="picker-var-4x4" onclick="switchVariantFromPicker('4x4')">4×4</button>
                         <button class="picker-choice-btn" id="picker-var-6x6" onclick="switchVariantFromPicker('6x6')">6×6</button>
-                        <button class="picker-choice-btn" id="picker-var-diag" onclick="switchVariantFromPicker('9x9_diagonal')">9×9 ✕</button>
+                        <button class="picker-choice-btn" id="picker-var-9x9" onclick="switchVariantFromPicker('9x9')">9×9</button>
+                        <button class="picker-choice-btn" id="picker-var-custom" onclick="toggleCustomSizePanel('picker')">Tùy chọn</button>
+                    </div>
+                    <div class="custom-size-panel" id="picker-custom-size-panel">
+                        <div class="custom-size-input-row">
+                            <input type="number" id="picker-custom-size-input" class="custom-size-input" min="4" max="12" value="9" oninput="previewCustomSizeInfo('picker')" onkeydown="if(event.key==='Enter') applyCustomBoardSize('picker')">
+                            <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">× N</span>
+                            <button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="applyCustomBoardSize('picker')">Áp dụng kích thước</button>
+                        </div>
+                        <div class="custom-size-chips">
+                            <button type="button" class="custom-size-chip" data-size="4" onclick="applyCustomBoardSizePreset(4, 'picker')">4×4 (2×2)</button>
+                            <button type="button" class="custom-size-chip" data-size="6" onclick="applyCustomBoardSizePreset(6, 'picker')">6×6 (2×3)</button>
+                            <button type="button" class="custom-size-chip" data-size="8" onclick="applyCustomBoardSizePreset(8, 'picker')">8×8 (2×4)</button>
+                            <button type="button" class="custom-size-chip" data-size="9" onclick="applyCustomBoardSizePreset(9, 'picker')">9×9 (3×3)</button>
+                            <button type="button" class="custom-size-chip" data-size="10" onclick="applyCustomBoardSizePreset(10, 'picker')">10×10 (2×5)</button>
+                            <button type="button" class="custom-size-chip" data-size="12" onclick="applyCustomBoardSizePreset(12, 'picker')">12×12 (3×4)</button>
+                        </div>
+                        <div class="custom-size-meta" id="picker-custom-size-meta">Khối 3×3 · 81 ô (Giới hạn 4×4 – 12×12 để giải nhanh &amp; hiển thị trọn vẹn)</div>
+                        <div class="custom-size-error" id="picker-custom-size-error"></div>
                     </div>
                 </div>
 
@@ -3233,9 +3564,9 @@
                     <div class="guide-section">
                         <h4>🎯 Quy tắc cốt lõi của Sudoku</h4>
                         <ul>
-                            <li><b>Mục tiêu:</b> Điền đầy các con số (<b>1–9</b> cho bàn 9×9, <b>1–4</b> cho 4×4, <b>1–6</b> cho 6×6) vào các ô trống.</li>
-                            <li><b>3 ràng buộc bất biến:</b> Trong mỗi <b>Hàng ngang</b>, mỗi <b>Cột dọc</b> và mỗi <b>Khối con</b> (ví dụ khối 3×3), mỗi chữ số chỉ được xuất hiện <b>đúng 1 lần</b>.</li>
-                            <li><b>Biến thể 9×9 Đường chéo (Sudoku X):</b> Ngoài 3 luật trên, 2 đường chéo chính hình chữ ✕ cũng không được chứa số trùng nhau.</li>
+                            <li><b>Mục tiêu:</b> Điền đầy các con số (<b>1–N</b>, ví dụ 1–9 cho bàn 9×9, 1–4 cho 4×4, 1–12 cho 12×12) vào các ô trống.</li>
+                            <li><b>3 ràng buộc bất biến:</b> Trong mỗi <b>Hàng ngang</b>, mỗi <b>Cột dọc</b> và mỗi <b>Khối con</b> (ví dụ khối 3×3, 2×4, 3×4...), mỗi con số chỉ được xuất hiện <b>đúng 1 lần</b>.</li>
+                            <li><b>Kích thước tùy chọn (4×4 đến 12×12):</b> Bạn có thể tự chọn kích thước lưới mong muốn; hệ thống tự chia khối con hợp lý (như 8×8 khối 2×4, 10×10 khối 2×5, 12×12 khối 3×4) và giới hạn tối đa 12×12 để giải nhanh và hiển thị trọn vẹn trên màn hình.</li>
                         </ul>
                     </div>
                     <div class="guide-section">
@@ -3379,7 +3710,7 @@
             </div>
             <div class="modal-body">
                 <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.8rem;">
-                    Dán chuỗi số của đề bài (81 ký tự cho bàn cờ 9×9, 16 cho 4×4, 36 cho 6×6). Số 1-9 là số cho sẵn, '0' hoặc '.' là ô trống:
+                    Dán chuỗi đề bài (N² ký tự cho bàn N×N, từ 4×4 đến 12×12). Dùng 1–9 (và A=10, B=11, C=12 nếu N≥10) cho số có sẵn, '0' hoặc '.' cho ô trống:
                 </p>
                 <textarea id="import-textarea" oninput="handleImportTextChange()" placeholder="Ví dụ: 530070000600195000098000060800060003400803001700020006060000280000419005000080079..." style="width: 100%; height: 95px; padding: 0.55rem; font-family: var(--font-mono); font-size: 0.84rem; border: 1px solid var(--border-thin); border-radius: 0.45rem; background: var(--bg-card); color: var(--text-main); resize: none; word-break: break-all;"></textarea>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; font-size: 0.78rem;">
@@ -3392,8 +3723,7 @@
                     <button class="btn btn-sm" onclick="pasteSampleString('easy')">Mẫu Dễ (38 số)</button>
                     <button class="btn btn-sm" onclick="pasteSampleString('medium')">Mẫu Vừa (33 số)</button>
                     <button class="btn btn-sm" onclick="pasteSampleString('hard')">Mẫu Khó (28 số)</button>
-                    <button class="btn btn-sm" onclick="pasteSampleString('expert')">Mẫu Chuyên Gia (24 số)</button>
-                    <button class="btn btn-sm" onclick="pasteSampleString('diagonal')">Mẫu Đường Chéo</button>
+                    <button class="btn btn-sm" onclick="pasteSampleString('expert')">Mẫu Chuyên gia (24 số)</button>
                 </div>
             </div>
             <div class="modal-footer">
@@ -3530,44 +3860,63 @@
          * PHẦN I: MÔ HÌNH TOÁN HỌC & ĐỘNG CƠ ĐỒ THỊ LÕI (CORE GRAPH ENGINE)
          * =========================================================================
          */
+        const MIN_BOARD_SIZE = 4;
+        const MAX_BOARD_SIZE = 12;
+
+        function colorToChar(c) {
+            if (!c || c <= 0) return '.';
+            if (c <= 9) return String(c);
+            return String.fromCharCode(55 + c); // 10->'A', 11->'B', 12->'C'
+        }
+
+        function charToColor(ch, maxSize = MAX_BOARD_SIZE) {
+            if (!ch || ch === '0' || ch === '.') return 0;
+            if (ch >= '1' && ch <= '9') {
+                const v = parseInt(ch, 10);
+                return v <= maxSize ? v : 0;
+            }
+            const upper = ch.toUpperCase();
+            if (upper >= 'A' && upper <= 'C') {
+                const v = upper.charCodeAt(0) - 55;
+                return v <= maxSize ? v : 0;
+            }
+            return 0;
+        }
+
         class SudokuGraph {
+            static getBoxDimensions(n) {
+                for (let r = Math.floor(Math.sqrt(n)); r >= 2; r--) {
+                    if (n % r === 0) {
+                        return { boxRows: r, boxCols: n / r, hasBoxes: true };
+                    }
+                }
+                return { boxRows: 1, boxCols: n, hasBoxes: false };
+            }
+
+            static parseVariant(variant = '9x9') {
+                if (!variant || variant === '9x9_diagonal') {
+                    return { variant: '9x9', size: 9, ...SudokuGraph.getBoxDimensions(9) };
+                }
+                const match = String(variant).match(/^(\d+)x(\d+)$/i);
+                let size = match ? parseInt(match[1], 10) : parseInt(variant, 10);
+                if (!Number.isFinite(size)) size = 9;
+                size = Math.max(MIN_BOARD_SIZE, Math.min(MAX_BOARD_SIZE, size));
+                return { variant: `${size}x${size}`, size, ...SudokuGraph.getBoxDimensions(size) };
+            }
+
             constructor(variant = '9x9') {
-                this.variant = variant;
+                const parsed = SudokuGraph.parseVariant(variant);
+                this.variant = parsed.variant;
+                this.size = parsed.size;
+                this.boxRows = parsed.boxRows;
+                this.boxCols = parsed.boxCols;
+                this.hasBoxes = parsed.hasBoxes;
+                this.isDiagonal = false;
                 this.initGraphTopology();
             }
 
             initGraphTopology() {
-                switch(this.variant) {
-                    case '4x4':
-                        this.size = 4;
-                        this.boxRows = 2;
-                        this.boxCols = 2;
-                        this.numVertices = 16;
-                        this.isDiagonal = false;
-                        break;
-                    case '6x6':
-                        this.size = 6;
-                        this.boxRows = 2;
-                        this.boxCols = 3;
-                        this.numVertices = 36;
-                        this.isDiagonal = false;
-                        break;
-                    case '9x9_diagonal':
-                        this.size = 9;
-                        this.boxRows = 3;
-                        this.boxCols = 3;
-                        this.numVertices = 81;
-                        this.isDiagonal = true;
-                        break;
-                    case '9x9':
-                    default:
-                        this.size = 9;
-                        this.boxRows = 3;
-                        this.boxCols = 3;
-                        this.numVertices = 81;
-                        this.isDiagonal = false;
-                        break;
-                }
+                this.numVertices = this.size * this.size;
 
                 this.palette = Array.from({ length: this.size }, (_, i) => i + 1);
                 this.fullMask = 0;
@@ -3592,6 +3941,7 @@
             }
 
             getBoxIndex(r, c) {
+                if (!this.hasBoxes) return -1;
                 const br = Math.floor(r / this.boxRows);
                 const bc = Math.floor(c / this.boxCols);
                 return br * (this.size / this.boxCols) + bc;
@@ -3603,15 +3953,11 @@
 
                 for (let u = 0; u < this.numVertices; u++) {
                     const [r1, c1] = this.indexToCoords(u);
-                    const b1 = this.getBoxIndex(r1, c1);
-                    const isMainDiag1_u = this.isDiagonal && (r1 === c1);
-                    const isMainDiag2_u = this.isDiagonal && (r1 + c1 === N - 1);
+                    const b1 = this.hasBoxes ? this.getBoxIndex(r1, c1) : -1;
 
                     for (let v = u + 1; v < this.numVertices; v++) {
                         const [r2, c2] = this.indexToCoords(v);
-                        const b2 = this.getBoxIndex(r2, c2);
-                        const isMainDiag1_v = this.isDiagonal && (r2 === c2);
-                        const isMainDiag2_v = this.isDiagonal && (r2 + c2 === N - 1);
+                        const b2 = this.hasBoxes ? this.getBoxIndex(r2, c2) : -2;
 
                         let connected = false;
                         let type = null;
@@ -3622,17 +3968,9 @@
                         } else if (c1 === c2) {
                             connected = true;
                             type = 'col';
-                        } else if (b1 === b2) {
+                        } else if (this.hasBoxes && b1 === b2) {
                             connected = true;
                             type = 'box';
-                        } else if (this.isDiagonal) {
-                            if (isMainDiag1_u && isMainDiag1_v) {
-                                connected = true;
-                                type = 'diag';
-                            } else if (isMainDiag2_u && isMainDiag2_v) {
-                                connected = true;
-                                type = 'diag';
-                            }
                         }
 
                         if (connected) {
@@ -3666,29 +4004,20 @@
                     this.cliques.push({ name: `Cột ${c+1}`, type: 'col', id: c, vertices: colList });
                 }
 
-                // Boxes
-                const totalBoxes = (N / this.boxRows) * (N / this.boxCols);
-                for (let b = 0; b < totalBoxes; b++) {
-                    const boxList = [];
-                    const br = Math.floor(b / (N / this.boxCols)) * this.boxRows;
-                    const bc = (b % (N / this.boxCols)) * this.boxCols;
-                    for (let r = br; r < br + this.boxRows; r++) {
-                        for (let c = bc; c < bc + this.boxCols; c++) {
-                            boxList.push(this.coordsToIndex(r, c));
+                // Boxes (if grid size has rectangular sub-boxes)
+                if (this.hasBoxes) {
+                    const totalBoxes = (N / this.boxRows) * (N / this.boxCols);
+                    for (let b = 0; b < totalBoxes; b++) {
+                        const boxList = [];
+                        const br = Math.floor(b / (N / this.boxCols)) * this.boxRows;
+                        const bc = (b % (N / this.boxCols)) * this.boxCols;
+                        for (let r = br; r < br + this.boxRows; r++) {
+                            for (let c = bc; c < bc + this.boxCols; c++) {
+                                boxList.push(this.coordsToIndex(r, c));
+                            }
                         }
+                        this.cliques.push({ name: `Khối ${b+1}`, type: 'box', id: b, vertices: boxList });
                     }
-                    this.cliques.push({ name: `Khối ${b+1}`, type: 'box', id: b, vertices: boxList });
-                }
-
-                if (this.isDiagonal) {
-                    const d1 = [];
-                    const d2 = [];
-                    for (let i = 0; i < N; i++) {
-                        d1.push(this.coordsToIndex(i, i));
-                        d2.push(this.coordsToIndex(i, N - 1 - i));
-                    }
-                    this.cliques.push({ name: `Đường chéo chính 1 (✕)`, type: 'diag', id: 0, vertices: d1 });
-                    this.cliques.push({ name: `Đường chéo chính 2 (✕)`, type: 'diag', id: 1, vertices: d2 });
                 }
             }
 
@@ -3895,35 +4224,41 @@
             };
         }
 
-        // BacktrackDSATUR thu thập cả Heatmap Conflict Count & Search Tree với Snapshots
-        function solveBacktrackDSATUR(graph, boardColors, collectTree = true) {
+        // BacktrackDSATUR thu thập cả Heatmap Conflict Count & Search Tree với Snapshots (Tối ưu Bitmask + giới hạn bước an toàn)
+        function solveBacktrackDSATUR(graph, boardColors, collectTree = true, maxSteps = 220000) {
             const t0 = performance.now();
             const colors = [...boardColors];
             const conflictCount = new Array(graph.numVertices).fill(0);
             let steps = 0;
             let backtracks = 0;
             let nextNodeId = 1;
+            let aborted = false;
             const treeNodes = [];
 
             function backtrack(depth, parentNodeId) {
+                if (steps >= maxSteps) {
+                    aborted = true;
+                    return false;
+                }
                 let bestV = -1;
                 let maxSat = -1;
                 let minMRV = graph.size + 1;
-                let bestAvail = [];
+                let bestMask = 0;
 
                 for (let v = 0; v < graph.numVertices; v++) {
                     if (colors[v] === 0) {
-                        const sat = graph.getSaturationDegree(v, colors);
-                        const avail = graph.getAvailableColors(v, colors);
-                        const mrv = avail.length;
+                        const usedMask = graph.getUsedColorMask(v, colors);
+                        const availMask = graph.fullMask & (~usedMask);
+                        const mrv = graph.popcount(availMask);
 
                         if (mrv === 0) return false;
 
+                        const sat = graph.popcount(usedMask);
                         if (sat > maxSat || (sat === maxSat && mrv < minMRV)) {
                             maxSat = sat;
                             minMRV = mrv;
                             bestV = v;
-                            bestAvail = avail;
+                            bestMask = availMask;
                             if (minMRV === 1) break;
                         }
                     }
@@ -3931,25 +4266,30 @@
 
                 if (bestV === -1) return true;
 
-                for (let i = 0; i < bestAvail.length; i++) {
-                    const c = bestAvail[i];
+                let mask = bestMask;
+                while (mask !== 0) {
+                    const bit = mask & -mask;
+                    const c = 31 - Math.clz32(bit);
+                    mask ^= bit;
+
                     steps++;
                     colors[bestV] = c;
 
                     const currentId = nextNodeId++;
-                    const [r, col] = graph.indexToCoords(bestV);
-                    const nodeInfo = {
-                        id: currentId,
-                        parentId: parentNodeId,
-                        depth,
-                        vertex: bestV,
-                        coords: [r, col],
-                        color: c,
-                        status: 'active',
-                        emptyVertex: null,
-                        snapshot: [...colors]
-                    };
+                    let nodeInfo = null;
                     if (collectTree && treeNodes.length < 250) {
+                        const [r, col] = graph.indexToCoords(bestV);
+                        nodeInfo = {
+                            id: currentId,
+                            parentId: parentNodeId,
+                            depth,
+                            vertex: bestV,
+                            coords: [r, col],
+                            color: c,
+                            status: 'active',
+                            emptyVertex: null,
+                            snapshot: [...colors]
+                        };
                         treeNodes.push(nodeInfo);
                     }
 
@@ -3959,7 +4299,7 @@
                     const neighbors = graph.adjacencyList[bestV];
                     for (let j = 0; j < neighbors.length; j++) {
                         const nbr = neighbors[j];
-                        if (colors[nbr] === 0 && graph.getMRV(nbr, colors) === 0) {
+                        if (colors[nbr] === 0 && (graph.getAvailableMask(nbr, colors) === 0)) {
                             forwardSafe = false;
                             emptyNbr = nbr;
                             break;
@@ -3967,7 +4307,7 @@
                     }
 
                     if (forwardSafe && backtrack(depth + 1, currentId)) {
-                        nodeInfo.status = 'success';
+                        if (nodeInfo) nodeInfo.status = 'success';
                         return true;
                     }
 
@@ -3975,8 +4315,11 @@
                     colors[bestV] = 0;
                     backtracks++;
                     conflictCount[bestV]++;
-                    nodeInfo.status = 'deadlock';
-                    nodeInfo.emptyVertex = emptyNbr;
+                    if (nodeInfo) {
+                        nodeInfo.status = 'deadlock';
+                        nodeInfo.emptyVertex = emptyNbr;
+                    }
+                    if (aborted) return false;
                 }
 
                 return false;
@@ -3988,6 +4331,7 @@
             return {
                 algorithm: "BacktrackDSATUR + Forward Checking",
                 success,
+                aborted,
                 steps,
                 backtracks,
                 timeMs: elapsed,
@@ -4333,26 +4677,31 @@
             };
         }
 
-        function countSolutions(graph, boardColors, limit = 2) {
+        function countSolutions(graph, boardColors, limit = 2, maxNodes = 45000) {
             let count = 0;
+            let nodes = 0;
             const colors = [...boardColors];
 
             function search() {
                 if (count >= limit) return;
+                if (++nodes > maxNodes) {
+                    count = limit;
+                    return;
+                }
 
                 let bestV = -1;
                 let minMRV = graph.size + 1;
-                let bestAvail = [];
+                let bestMask = 0;
 
                 for (let v = 0; v < graph.numVertices; v++) {
                     if (colors[v] === 0) {
-                        const avail = graph.getAvailableColors(v, colors);
-                        const mrv = avail.length;
-                        if (mrv === 0) return;
+                        const availMask = graph.getAvailableMask(v, colors);
+                        if (availMask === 0) return;
+                        const mrv = graph.popcount(availMask);
                         if (mrv < minMRV) {
                             minMRV = mrv;
                             bestV = v;
-                            bestAvail = avail;
+                            bestMask = availMask;
                             if (minMRV === 1) break;
                         }
                     }
@@ -4363,8 +4712,11 @@
                     return;
                 }
 
-                for (let i = 0; i < bestAvail.length; i++) {
-                    colors[bestV] = bestAvail[i];
+                let mask = bestMask;
+                while (mask !== 0) {
+                    const bit = mask & -mask;
+                    colors[bestV] = 31 - Math.clz32(bit);
+                    mask ^= bit;
                     search();
                     colors[bestV] = 0;
                     if (count >= limit) return;
@@ -4422,8 +4774,8 @@
                                 targetVertex: v,
                                 secondaryVertices: graph.adjacencyList[v].filter(u => colors[u] > 0),
                                 targetColor: chosenColor,
-                                explanation: `Quan sát ô tại Hàng ${r+1}, Cột ${c+1} (Khối ${box+1}): Các ô cùng hàng, cột và khối đã xuất hiện đủ ${occupiedColors.length} số: {${occupiedColors.join(", ")}}. Do đó, con số duy nhất còn lại có thể điền vào ô này là: 【 ${chosenColor} 】.`,
-                                graphTheoryProof: `Quy tắc tô màu đỉnh: Không hai ô kề nhau nào được trùng màu. Vì 20 ô kề đã chiếm đủ ${graph.size - 1} màu khác nhau, đỉnh này đạt bậc bão hòa cực đại (sat_deg = ${occupiedColors.length}), suy ra nghiệm hợp lệ duy nhất là ${chosenColor}.`,
+                                explanation: `Quan sát ô tại Hàng ${r+1}, Cột ${c+1}${box >= 0 ? ` (Khối ${box+1})` : ''}: Các ô cùng hàng, cột${graph.hasBoxes ? ' và khối' : ''} đã xuất hiện đủ ${occupiedColors.length} số: {${occupiedColors.join(", ")}}. Do đó, con số duy nhất còn lại có thể điền vào ô này là: 【 ${chosenColor} 】.`,
+                                graphTheoryProof: `Quy tắc tô màu đỉnh: Không hai ô kề nhau nào được trùng màu. Vì ${graph.getDegree(v)} ô kề đã chiếm đủ ${graph.size - 1} màu khác nhau, đỉnh này đạt bậc bão hòa cực đại (sat_deg = ${occupiedColors.length}), suy ra nghiệm hợp lệ duy nhất là ${chosenColor}.`,
                                 actionType: 'fill'
                             };
                         }
@@ -4490,14 +4842,13 @@
                     }
                 }
 
-                if (graph.variant === '9x9' || graph.variant === '9x9_diagonal') {
-                    for (let b = 0; b < 9; b++) {
-                        const boxClique = graph.cliques.find(c => c.type === 'box' && c.id === b);
-                        if (!boxClique) continue;
-
-                        for (let color = 1; color <= 9; color++) {
+                if (graph.hasBoxes) {
+                    const boxCliques = graph.cliques.filter(c => c.type === 'box');
+                    for (const boxClique of boxCliques) {
+                        const b = boxClique.id;
+                        for (let color = 1; color <= graph.size; color++) {
                             const cellsWithCol = boxClique.vertices.filter(v => colors[v] === 0 && graph.getAvailableColors(v, colors).includes(color));
-                            if (cellsWithCol.length === 2 || cellsWithCol.length === 3) {
+                            if (cellsWithCol.length >= 2 && cellsWithCol.length <= graph.boxCols) {
                                 const rows = new Set(cellsWithCol.map(v => graph.indexToCoords(v)[0]));
                                 if (rows.size === 1) {
                                     const rowIdx = Array.from(rows)[0];
@@ -4583,49 +4934,68 @@
         }
 
         class PuzzleGenerator {
-            static generate(graph, level = 'medium', seed = null) {
-                const targetCluesMap = {
-                    '9x9': { easy: 38, medium: 33, hard: 28, expert: 24 },
-                    '4x4': { easy: 10, medium: 8, hard: 6, expert: 5 },
-                    '6x6': { easy: 20, medium: 16, hard: 14, expert: 12 },
-                    '9x9_diagonal': { easy: 36, medium: 30, hard: 26, expert: 22 }
-                };
+            static shuffleWithRng(arr, rng) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(rng() * (i + 1));
+                    const tmp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = tmp;
+                }
+                return arr;
+            }
 
-                const rng = (seed !== null && seed !== undefined) ? mulberry32(hashStringToInt(String(seed))) : Math.random;
-
-                const targetClues = targetCluesMap[graph.variant]?.[level] || 32;
+            // Sinh nhanh bảng lời giải đầy đủ hợp lệ O(N^2) bằng hoán vị đối xứng (không bao giờ treo ngay cả ở 12x12)
+            static generateFullBoardFast(graph, rng) {
+                const N = graph.size;
+                const symbols = this.shuffleWithRng(Array.from({ length: N }, (_, i) => i + 1), rng);
                 const fullBoard = new Array(graph.numVertices).fill(0);
-                
-                function solveRandom(colors) {
-                    let bestV = -1;
-                    let minMRV = graph.size + 1;
-                    let bestAvail = [];
 
-                    for (let v = 0; v < graph.numVertices; v++) {
-                        if (colors[v] === 0) {
-                            const avail = graph.getAvailableColors(v, colors);
-                            if (avail.length === 0) return false;
-                            if (avail.length < minMRV) {
-                                minMRV = avail.length;
-                                bestV = v;
-                                bestAvail = avail;
-                                if (minMRV === 1) break;
-                            }
+                if (graph.hasBoxes) {
+                    const br = graph.boxRows;
+                    const bc = graph.boxCols;
+                    const bandCount = N / br;
+                    const stackCount = N / bc;
+
+                    const bandOrder = this.shuffleWithRng(Array.from({ length: bandCount }, (_, i) => i), rng);
+                    const rowMap = [];
+                    for (const b of bandOrder) {
+                        const rowsInBand = this.shuffleWithRng(Array.from({ length: br }, (_, i) => b * br + i), rng);
+                        rowMap.push(...rowsInBand);
+                    }
+
+                    const stackOrder = this.shuffleWithRng(Array.from({ length: stackCount }, (_, i) => i), rng);
+                    const colMap = [];
+                    for (const s of stackOrder) {
+                        const colsInStack = this.shuffleWithRng(Array.from({ length: bc }, (_, i) => s * bc + i), rng);
+                        colMap.push(...colsInStack);
+                    }
+
+                    for (let r = 0; r < N; r++) {
+                        const srcR = rowMap[r];
+                        for (let c = 0; c < N; c++) {
+                            const srcC = colMap[c];
+                            const patternIdx = ((srcR % br) * bc + Math.floor(srcR / br) + srcC) % N;
+                            fullBoard[r * N + c] = symbols[patternIdx];
                         }
                     }
-
-                    if (bestV === -1) return true;
-                    bestAvail.sort(() => rng() - 0.5);
-
-                    for (const c of bestAvail) {
-                        colors[bestV] = c;
-                        if (solveRandom(colors)) return true;
-                        colors[bestV] = 0;
+                } else {
+                    const rowMap = this.shuffleWithRng(Array.from({ length: N }, (_, i) => i), rng);
+                    const colMap = this.shuffleWithRng(Array.from({ length: N }, (_, i) => i), rng);
+                    for (let r = 0; r < N; r++) {
+                        for (let c = 0; c < N; c++) {
+                            fullBoard[r * N + c] = symbols[(rowMap[r] + colMap[c]) % N];
+                        }
                     }
-                    return false;
                 }
 
-                solveRandom(fullBoard);
+                return fullBoard;
+            }
+
+            static generate(graph, level = 'medium', seed = null) {
+                const rng = (seed !== null && seed !== undefined) ? mulberry32(hashStringToInt(String(seed))) : Math.random;
+                const tierSpec = SmartDifficultyEvaluator.getTierSpec(level, graph.variant);
+                const targetClues = tierSpec.idealClues;
+                const fullBoard = this.generateFullBoardFast(graph, rng);
 
                 const N = graph.size;
                 const pairs = [];
@@ -4646,13 +5016,17 @@
                     }
                 }
 
-                pairs.sort(() => rng() - 0.5);
+                this.shuffleWithRng(pairs, rng);
 
                 const puzzle = [...fullBoard];
                 let currentClues = graph.numVertices;
+                const tStart = performance.now();
+                const maxDigMs = N >= 10 ? 280 : 180;
+                const nodeBudget = N >= 11 ? 5000 : (N >= 10 ? 8000 : 22000);
 
                 for (const [u, v] of pairs) {
                     if (currentClues <= targetClues) break;
+                    if (performance.now() - tStart > maxDigMs) break;
 
                     const valU = puzzle[u];
                     const valV = puzzle[v];
@@ -4660,7 +5034,7 @@
                     puzzle[u] = 0;
                     if (u !== v) puzzle[v] = 0;
 
-                    if (countSolutions(graph, puzzle, 2) === 1) {
+                    if (countSolutions(graph, puzzle, 2, nodeBudget) === 1) {
                         currentClues -= (u === v ? 1 : 2);
                     } else {
                         puzzle[u] = valU;
@@ -4679,32 +5053,66 @@
 
         class SmartDifficultyEvaluator {
             static TIERS = {
-                easy:   { key: 'easy',   order: 0, minScore: 0,  maxScore: 32,  shortLabel: 'Dễ',       levelName: 'Dễ (Easy)',          badgeClass: 'badge-easy' },
-                medium: { key: 'medium', order: 1, minScore: 33, maxScore: 57,  shortLabel: 'Vừa',      levelName: 'Vừa (Medium)',       badgeClass: 'badge-medium' },
-                hard:   { key: 'hard',   order: 2, minScore: 58, maxScore: 79,  shortLabel: 'Khó',      levelName: 'Khó (Hard)',         badgeClass: 'badge-hard' },
-                expert: { key: 'expert', order: 3, minScore: 80, maxScore: 100, shortLabel: 'Siêu khó', levelName: 'Siêu khó (Expert)',  badgeClass: 'badge-expert' }
+                easy:   { key: 'easy',   order: 0, minScore: 0,  maxScore: 25,  zoneLeft: 0,  shortLabel: 'Dễ',         levelName: 'Dễ (Easy)',            badgeClass: 'badge-easy',   tierClass: 'tier-easy' },
+                medium: { key: 'medium', order: 1, minScore: 26, maxScore: 50,  zoneLeft: 25, shortLabel: 'Vừa',        levelName: 'Vừa (Medium)',         badgeClass: 'badge-medium', tierClass: 'tier-medium' },
+                hard:   { key: 'hard',   order: 2, minScore: 51, maxScore: 75,  zoneLeft: 50, shortLabel: 'Khó',        levelName: 'Khó (Hard)',           badgeClass: 'badge-hard',   tierClass: 'tier-hard' },
+                expert: { key: 'expert', order: 3, minScore: 76, maxScore: 100, zoneLeft: 75, shortLabel: 'Chuyên gia', levelName: 'Chuyên gia (Expert)',  badgeClass: 'badge-expert', tierClass: 'tier-expert' }
             };
 
-            // Ngưỡng số cho sẵn chuẩn theo từng kích thước bàn cờ để đồng bộ giữa số ô nhập và điểm độ khó
-            static CLUE_BANDS = {
-                '9x9':          { easy: [36, 44], medium: [30, 35], hard: [25, 29], expert: [17, 24] },
-                '9x9_diagonal': { easy: [34, 42], medium: [28, 33], hard: [23, 27], expert: [16, 22] },
-                '6x6':          { easy: [18, 23], medium: [14, 17], hard: [11, 13], expert: [8, 10] },
-                '4x4':          { easy: [9, 11],  medium: [7, 8],   hard: [5, 6],   expert: [4, 5] }
+            // Ngưỡng số cho sẵn chuẩn theo kích thước bàn cờ (hỗ trợ động mọi kích thước 4x4 - 12x12)
+            static PRESET_CLUE_BANDS = {
+                4:  { easy: [9, 12],  medium: [7, 8],   hard: [5, 6],   expert: [4, 4] },
+                6:  { easy: [19, 24], medium: [15, 18], hard: [12, 14], expert: [8, 11] },
+                8:  { easy: [32, 40], medium: [26, 31], hard: [21, 25], expert: [15, 20] },
+                9:  { easy: [36, 46], medium: [30, 35], hard: [25, 29], expert: [17, 24] },
+                10: { easy: [50, 62], medium: [42, 49], hard: [34, 41], expert: [26, 33] },
+                12: { easy: [74, 90], medium: [62, 73], hard: [52, 61], expert: [42, 51] }
             };
+
+            static getClueBands(variant = '9x9') {
+                const parsed = SudokuGraph.parseVariant(variant);
+                const N = parsed.size;
+                if (this.PRESET_CLUE_BANDS[N]) return this.PRESET_CLUE_BANDS[N];
+                const total = N * N;
+                return {
+                    easy:   [Math.round(total * 0.50), Math.round(total * 0.62)],
+                    medium: [Math.round(total * 0.41), Math.round(total * 0.49)],
+                    hard:   [Math.round(total * 0.33), Math.round(total * 0.40)],
+                    expert: [Math.round(total * 0.24), Math.round(total * 0.32)]
+                };
+            }
 
             static getTierSpec(levelKey = 'medium', variant = '9x9') {
                 const tier = this.TIERS[levelKey] || this.TIERS.medium;
-                const bands = this.CLUE_BANDS[variant] || this.CLUE_BANDS['9x9'];
-                const [minClues, maxClues] = bands[tier.key] || [30, 35];
+                const bands = this.getClueBands(variant);
+                const [minClues, maxClues] = bands[tier.key] || bands.medium;
                 return { ...tier, minClues, maxClues, idealClues: Math.round((minClues + maxClues) / 2) };
             }
 
             static classifyScore(score) {
-                if (score >= 80) return this.TIERS.expert;
-                if (score >= 58) return this.TIERS.hard;
-                if (score >= 33) return this.TIERS.medium;
+                if (score >= 76) return this.TIERS.expert;
+                if (score >= 51) return this.TIERS.hard;
+                if (score >= 26) return this.TIERS.medium;
                 return this.TIERS.easy;
+            }
+
+            static computeClueSparsityScore(clueCount, bands) {
+                const [eMin, eMax] = bands.easy;
+                const [mMin, mMax] = bands.medium;
+                const [hMin, hMax] = bands.hard;
+                const [xMin, xMax] = bands.expert;
+
+                const lerp = (val, fromHi, fromLo, toLo, toHi) => {
+                    if (fromHi === fromLo) return (toLo + toHi) / 2;
+                    const t = Math.max(0, Math.min(1, (fromHi - val) / (fromHi - fromLo)));
+                    return toLo + t * (toHi - toLo);
+                };
+
+                if (clueCount >= eMax) return 4;
+                if (clueCount >= eMin) return lerp(clueCount, eMax, eMin, 5, 19);
+                if (clueCount >= mMin) return lerp(clueCount, eMin, mMin, 22, 34);
+                if (clueCount >= hMin) return lerp(clueCount, mMin, hMin, 37, 46);
+                return lerp(clueCount, hMin, xMin, 50, 68);
             }
 
             static evaluate(graph, boardColors) {
@@ -4720,7 +5128,7 @@
                         const mrv = graph.getMRV(v, boardColors);
                         totalMRV += mrv;
                         if (mrv === 1) satMaxCount++;
-                        if (mrv >= 3) highChoiceCount++;
+                        if (mrv >= Math.max(3, Math.ceil(graph.size * 0.33))) highChoiceCount++;
                     }
                 }
 
@@ -4733,6 +5141,7 @@
                         shortLabel: easy.shortLabel,
                         levelName: easy.levelName,
                         levelBadgeClass: easy.badgeClass,
+                        tierClass: easy.tierClass,
                         clueCount,
                         satMaxCount: 0,
                         straightPct: 100,
@@ -4740,30 +5149,27 @@
                     };
                 }
 
-                // 1. Thành phần Mật độ số cho sẵn (0..64 điểm) — chuẩn hóa mượt theo từng biến thể
-                const bands = this.CLUE_BANDS[graph.variant] || this.CLUE_BANDS['9x9'];
-                const easyTop = bands.easy[1];
-                const expertBot = bands.expert[0];
-                const sparsityNorm = Math.max(0, Math.min(1, (easyTop - clueCount) / Math.max(1, easyTop - expertBot)));
-                const clueScore = sparsityNorm * 64;
+                // 1. Thành phần Mật độ số cho sẵn theo vùng chuẩn của từng kích thước (4..68 điểm)
+                const bands = this.getClueBands(graph.variant);
+                const clueScore = this.computeClueSparsityScore(clueCount, bands);
 
-                // 2. Thành phần Suy luận trực tiếp DSATUR (0..18 điểm)
+                // 2. Thành phần Suy luận trực tiếp DSATUR & áp lực phân nhánh (0..15 điểm)
                 const dsaturRes = solveDSATURPure(graph, boardColors);
                 const straightSolveCount = dsaturRes.success ? uncoloredCount : Math.max(0, dsaturRes.steps - 1);
                 const straightPct = Math.min(100, Math.round((straightSolveCount / uncoloredCount) * 100));
-                const avgMRV = totalMRV / uncoloredCount;
+                const avgMRVRatio = (totalMRV / uncoloredCount) / graph.size;
                 const highChoiceRatio = highChoiceCount / uncoloredCount;
                 const nakedSingleRatio = satMaxCount / uncoloredCount;
 
-                const dsaturPenalty = dsaturRes.success ? 0 : (3 + (100 - straightPct) * 0.10);
-                const branchingPressure = Math.max(0, Math.min(12, (avgMRV - 1.7) * 3.0 + highChoiceRatio * 5 - nakedSingleRatio * 6));
-                const deductionScore = Math.min(18, dsaturPenalty + branchingPressure);
+                const dsaturPenalty = dsaturRes.success ? 0 : (4 + (100 - straightPct) * 0.08);
+                const branchingPressure = Math.max(0, Math.min(5, (avgMRVRatio - 0.18) * 14 + highChoiceRatio * 3 - nakedSingleRatio * 4.5));
+                const deductionScore = Math.min(15, dsaturPenalty + branchingPressure);
 
-                // 3. Thành phần Quay lui / Phân nhánh tìm kiếm (0..18 điểm)
-                const btRes = solveBacktrackDSATUR(graph, boardColors, false);
+                // 3. Thành phần Quay lui / Tìm kiếm phân nhánh (0..17 điểm, đường cong log mượt)
+                const btRes = solveBacktrackDSATUR(graph, boardColors, false, 60000);
                 const backtracks = btRes.backtracks || 0;
                 const backtrackScore = backtracks > 0
-                    ? Math.min(18, Math.log2(backtracks + 1) * 2.0)
+                    ? Math.min(17, Math.log2(backtracks + 1) * 2.0)
                     : 0;
 
                 const score = Math.max(5, Math.min(100, Math.round(clueScore + deductionScore + backtrackScore)));
@@ -4775,6 +5181,7 @@
                     shortLabel: tier.shortLabel,
                     levelName: tier.levelName,
                     levelBadgeClass: tier.badgeClass,
+                    tierClass: tier.tierClass,
                     clueCount,
                     satMaxCount,
                     straightPct,
@@ -5088,9 +5495,13 @@
             const p = CURATED_PUZZLES[level][index];
             currentCuratedPointers[level] = index;
 
-            loadPuzzleString(p.string, currentGraph.variant);
+            if (currentGraph.variant !== '9x9') {
+                currentGraph = new SudokuGraph('9x9');
+                syncVariantButtons('9x9');
+            }
+            loadPuzzleString(p.string, '9x9');
 
-            const levelNames = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', expert: 'Chuyên Gia' };
+            const levelNames = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', expert: 'Chuyên gia' };
             const lName = levelNames[level] || level.toUpperCase();
             const diffTag = document.getElementById('board-diff-tag');
             if (diffTag) {
@@ -5112,6 +5523,10 @@
         }
 
         function loadNextCuratedPuzzle(level) {
+            if (currentGraph.variant !== '9x9') {
+                generateNewPuzzle(level);
+                return;
+            }
             const list = CURATED_PUZZLES[level];
             if (!list || list.length === 0) return;
             const nextIdx = (currentCuratedPointers[level] + 1) % list.length;
@@ -5178,7 +5593,7 @@
             container.innerHTML = '';
 
             const list = CURATED_PUZZLES[level] || [];
-            const levelNames = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', expert: 'Chuyên Gia' };
+            const levelNames = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', expert: 'Chuyên gia' };
             const lName = levelNames[level] || level;
 
             list.forEach((p, idx) => {
@@ -5228,8 +5643,7 @@
             easy: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
             medium: "000000000000003085001020000000507000004000100090000000500000073002010000000040009",
             hard: "005300000800000020070010500400005300010070006003200080060500009004000030000009700",
-            expert: "800000000003600000070090200050007000000045700000100030001000068008500010090000400",
-            diagonal: "000000000012034000000500000100000002000000000300000004000006000000780950000000000"
+            expert: "800000000003600000070090200050007000000045700000100030001000068008500010090000400"
         };
 
         // Quản lý LocalStorage (Lưu & Phục hồi trạng thái game)
@@ -5262,9 +5676,12 @@
                 const data = JSON.parse(raw);
                 if (!data || !data.variant || !Array.isArray(data.currentColors)) return false;
 
-                if (currentGraph.variant !== data.variant) {
-                    currentGraph = new SudokuGraph(data.variant);
+                const normalizedVariant = SudokuGraph.parseVariant(data.variant).variant;
+                if (currentGraph.variant !== normalizedVariant) {
+                    currentGraph = new SudokuGraph(normalizedVariant);
                 }
+                if (data.currentColors.length !== currentGraph.numVertices) return false;
+                syncVariantButtons(currentGraph.variant);
 
                 createGridElements();
                 currentColors = [...data.currentColors];
@@ -5340,6 +5757,7 @@
         }
 
         let currentWorkspaceMode = 'classic'; // 'classic' | 'algorithm' | 'custom'
+        let selectedClassicDifficulty = null; // Bắt buộc người chơi chọn độ khó trước khi vào chế độ truyền thống
         let cachedCellElements = [];
         let cachedNumpadCounts = [];
         let cachedNumpadBtns = [];
@@ -5364,6 +5782,7 @@
             if (!hasSavedGame) {
                 loadPuzzleString(SAMPLE_PUZZLES.easy, '9x9');
             }
+            syncVariantButtons(currentGraph.variant);
             updateMenuResumeChip(hasSavedGame);
             stopTimer();
             showMainMenu(true);
@@ -5591,11 +6010,175 @@
         }
 
         function syncVariantButtons(variant) {
-            const targetSuffix = variant === '9x9_diagonal' ? 'diag' : variant;
-            document.querySelectorAll('[id^="var-"], [id^="picker-var-"]').forEach(b => {
-                const isActive = b.id === `var-${targetSuffix}` || b.id === `picker-var-${targetSuffix}`;
-                b.classList.toggle("active", isActive);
+            const parsed = SudokuGraph.parseVariant(variant);
+            const norm = parsed.variant;
+            const isPreset = ['4x4', '6x6', '9x9'].includes(norm);
+
+            ['4x4', '6x6', '9x9'].forEach(p => {
+                document.getElementById(`var-${p}`)?.classList.toggle("active", norm === p);
+                document.getElementById(`picker-var-${p}`)?.classList.toggle("active", norm === p);
             });
+
+            const sidebarCustomBtn = document.getElementById("var-custom");
+            const pickerCustomBtn = document.getElementById("picker-var-custom");
+            if (sidebarCustomBtn) {
+                sidebarCustomBtn.classList.toggle("active", !isPreset);
+                sidebarCustomBtn.textContent = isPreset ? "Tùy chọn" : `${parsed.size}×${parsed.size}`;
+            }
+            if (pickerCustomBtn) {
+                pickerCustomBtn.classList.toggle("active", !isPreset);
+                pickerCustomBtn.textContent = isPreset ? "Tùy chọn" : `${parsed.size}×${parsed.size}`;
+            }
+
+            ['sidebar', 'picker'].forEach(ctx => {
+                const inp = document.getElementById(`${ctx}-custom-size-input`);
+                if (inp) inp.value = String(parsed.size);
+                const panel = document.getElementById(`${ctx}-custom-size-panel`);
+                if (panel) {
+                    panel.querySelectorAll(".custom-size-chip").forEach(chip => {
+                        chip.classList.toggle("active", parseInt(chip.dataset.size, 10) === parsed.size);
+                    });
+                }
+                previewCustomSizeInfo(ctx);
+            });
+
+            const badgeEl = document.getElementById("board-variant-tag");
+            if (badgeEl) {
+                badgeEl.textContent = parsed.hasBoxes
+                    ? (parsed.size === 9 ? "9×9" : `${parsed.size}×${parsed.size} (${parsed.boxRows}×${parsed.boxCols})`)
+                    : `${parsed.size}×${parsed.size} (Hàng & Cột)`;
+            }
+
+            const rangeLbl = document.getElementById("custom-input-range-label");
+            if (rangeLbl) rangeLbl.textContent = `1–${parsed.size}`;
+        }
+
+        function toggleCustomSizePanel(context = 'sidebar') {
+            const panel = document.getElementById(`${context}-custom-size-panel`);
+            if (!panel) return;
+            const willOpen = !panel.classList.contains("open");
+            panel.classList.toggle("open", willOpen);
+            if (willOpen) {
+                const inp = document.getElementById(`${context}-custom-size-input`);
+                if (inp) {
+                    inp.value = String(currentGraph.size);
+                    inp.focus();
+                    inp.select();
+                }
+                previewCustomSizeInfo(context);
+            }
+        }
+
+        function previewCustomSizeInfo(context = 'sidebar') {
+            const inp = document.getElementById(`${context}-custom-size-input`);
+            const meta = document.getElementById(`${context}-custom-size-meta`);
+            const err = document.getElementById(`${context}-custom-size-error`);
+            if (!inp || !meta) return;
+
+            const n = parseInt(inp.value, 10);
+            if (!Number.isFinite(n) || n < MIN_BOARD_SIZE || n > MAX_BOARD_SIZE) {
+                if (err) {
+                    err.style.display = "block";
+                    err.textContent = `Chỉ hỗ trợ kích thước từ ${MIN_BOARD_SIZE}×${MIN_BOARD_SIZE} đến ${MAX_BOARD_SIZE}×${MAX_BOARD_SIZE} để giải nhanh và hiển thị đủ trên màn hình.`;
+                }
+                meta.textContent = `Giới hạn cho phép: ${MIN_BOARD_SIZE} ≤ N ≤ ${MAX_BOARD_SIZE}`;
+                return;
+            }
+
+            if (err) err.style.display = "none";
+            const dim = SudokuGraph.getBoxDimensions(n);
+            if (dim.hasBoxes) {
+                meta.textContent = `Lưới ${n}×${n} · Khối con ${dim.boxRows}×${dim.boxCols} · ${n * n} ô (Giới hạn ${MIN_BOARD_SIZE}–${MAX_BOARD_SIZE})`;
+            } else {
+                meta.textContent = `Lưới ${n}×${n} · Ràng buộc Hàng & Cột (Latin Square) · ${n * n} ô`;
+            }
+        }
+
+        function applyCustomBoardSize(context = 'sidebar') {
+            const inp = document.getElementById(`${context}-custom-size-input`);
+            const err = document.getElementById(`${context}-custom-size-error`);
+            if (!inp) return;
+
+            const n = parseInt(inp.value, 10);
+            if (!Number.isFinite(n) || n < MIN_BOARD_SIZE || n > MAX_BOARD_SIZE) {
+                if (err) {
+                    err.style.display = "block";
+                    err.textContent = `Vui lòng nhập kích thước từ ${MIN_BOARD_SIZE} đến ${MAX_BOARD_SIZE} (VD: 4, 6, 8, 9, 10, 12).`;
+                }
+                inp.focus();
+                return;
+            }
+
+            if (err) err.style.display = "none";
+            document.getElementById(`${context}-custom-size-panel`)?.classList.remove("open");
+            if (context === 'picker') {
+                switchVariantFromPicker(`${n}x${n}`);
+            } else {
+                switchVariant(`${n}x${n}`);
+            }
+        }
+
+        function applyCustomBoardSizePreset(size, context = 'sidebar') {
+            const inp = document.getElementById(`${context}-custom-size-input`);
+            if (inp) inp.value = String(size);
+            applyCustomBoardSize(context);
+        }
+
+        function selectClassicMenuDifficulty(level) {
+            if (!SmartDifficultyEvaluator.TIERS[level]) return;
+            selectedClassicDifficulty = level;
+            syncClassicModeSelectionUI(false);
+        }
+
+        function syncClassicModeSelectionUI(showError = false) {
+            const row = document.getElementById("mode-classic-diff-row");
+            const hint = document.getElementById("mode-classic-diff-hint");
+            const btn = document.getElementById("btn-start-classic-mode");
+            const label = document.getElementById("btn-start-classic-label");
+
+            if (row) {
+                row.classList.remove("needs-choice");
+                row.querySelectorAll(".mode-diff-pill").forEach(pill => {
+                    pill.classList.toggle("selected", pill.dataset.diff === selectedClassicDifficulty);
+                });
+                if (showError && !selectedClassicDifficulty) {
+                    void row.offsetWidth;
+                    row.classList.add("needs-choice");
+                }
+            }
+
+            if (selectedClassicDifficulty) {
+                const tier = SmartDifficultyEvaluator.TIERS[selectedClassicDifficulty];
+                if (hint) {
+                    hint.textContent = `✔ Đã chọn độ khó: ${tier.shortLabel}`;
+                    hint.className = "mode-diff-hint is-ready";
+                }
+                if (btn) {
+                    btn.classList.remove("is-locked");
+                    btn.setAttribute("aria-disabled", "false");
+                }
+                if (label) label.textContent = `Vào chơi ngay · ${tier.shortLabel}`;
+            } else {
+                if (hint) {
+                    hint.textContent = showError
+                        ? "⚠ Bạn phải chọn độ khó trước khi vào chế độ truyền thống!"
+                        : "Vui lòng chọn độ khó trước khi vào chơi";
+                    hint.className = showError ? "mode-diff-hint is-error" : "mode-diff-hint";
+                }
+                if (btn) {
+                    btn.classList.add("is-locked");
+                    btn.setAttribute("aria-disabled", "true");
+                }
+                if (label) label.textContent = "Vào chơi ngay";
+            }
+        }
+
+        function startClassicModeFromMenu() {
+            if (!selectedClassicDifficulty) {
+                syncClassicModeSelectionUI(true);
+                return;
+            }
+            enterGameMode('classic', selectedClassicDifficulty);
         }
 
         function showMainMenu(skipConfirm = false) {
@@ -5628,6 +6211,8 @@
             if (menu) menu.classList.add("is-mode-view");
             if (home) home.classList.add("hidden");
             if (modePanel) modePanel.classList.add("active");
+            selectedClassicDifficulty = null;
+            syncClassicModeSelectionUI(false);
         }
 
         function hideModeSelection() {
@@ -5682,7 +6267,11 @@
             }
 
             if (difficulty) {
-                loadCuratedPuzzle(difficulty, 0);
+                if (currentGraph.variant === '9x9') {
+                    loadCuratedPuzzle(difficulty, 0);
+                } else {
+                    generateNewPuzzle(difficulty);
+                }
             } else {
                 renderBoard();
                 updateInspector();
@@ -5715,9 +6304,11 @@
         }
 
         function switchVariant(variant) {
-            syncVariantButtons(variant);
+            const parsed = SudokuGraph.parseVariant(variant);
+            const normVariant = parsed.variant;
 
-            currentGraph = new SudokuGraph(variant);
+            currentGraph = new SudokuGraph(normVariant);
+            syncVariantButtons(normVariant);
             currentColors = new Array(currentGraph.numVertices).fill(0);
             precoloredMask = new Array(currentGraph.numVertices).fill(false);
             initialClues = new Array(currentGraph.numVertices).fill(0);
@@ -5737,14 +6328,6 @@
             exitTimeTravel();
             stopSimulation();
 
-            const badgeEl = document.getElementById("board-variant-tag");
-            if (badgeEl) {
-                if (variant === '4x4') badgeEl.textContent = "4×4";
-                else if (variant === '6x6') badgeEl.textContent = "6×6";
-                else if (variant === '9x9_diagonal') badgeEl.textContent = "9×9 ✕";
-                else badgeEl.textContent = "9×9";
-            }
-
             if (isCustomCreationMode) {
                 createGridElements();
                 selectedVertex = 0;
@@ -5754,7 +6337,7 @@
                 return;
             }
 
-            generateNewPuzzle('easy');
+            generateNewPuzzle('medium');
         }
 
         function switchPresentationMode(mode) {
@@ -5867,21 +6450,35 @@
 
         function createGridElements() {
             const grid = document.getElementById("sudoku-grid");
+            const boardContainer = document.getElementById("board-container");
+            const metaWrap = document.querySelector(".game-meta-wrap");
+            const controlsWrap = document.querySelector(".board-controls");
+            const N = currentGraph.size;
+            const isLarge = N >= 10;
+
+            boardContainer?.classList.toggle("board-large", isLarge);
+            metaWrap?.classList.toggle("board-large-width", isLarge);
+            controlsWrap?.classList.toggle("board-large-width", isLarge);
+
             grid.innerHTML = "";
-            grid.className = `grid-${currentGraph.size}x${currentGraph.size}`;
+            grid.className = `grid-${N}x${N}`;
+            grid.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+            grid.style.gridTemplateRows = `repeat(${N}, 1fr)`;
             cachedCellElements = new Array(currentGraph.numVertices);
 
             const frag = document.createDocumentFragment();
             for (let v = 0; v < currentGraph.numVertices; v++) {
                 const cell = document.createElement("div");
-                cell.className = "cell";
+                const [r, c] = currentGraph.indexToCoords(v);
+                let borderCls = "";
+                if (currentGraph.hasBoxes) {
+                    if ((c + 1) % currentGraph.boxCols === 0 && c < N - 1) borderCls += " box-border-right";
+                    if ((r + 1) % currentGraph.boxRows === 0 && r < N - 1) borderCls += " box-border-bottom";
+                }
+                cell._borderCls = borderCls;
+                cell.className = "cell" + borderCls;
                 cell.dataset.vertex = v;
                 cell._renderKey = null;
-
-                const [r, c] = currentGraph.indexToCoords(v);
-                if (currentGraph.isDiagonal && (r === c || r + c === currentGraph.size - 1)) {
-                    cell.classList.add("is-diagonal");
-                }
 
                 cell.addEventListener("click", () => handleCellClick(v));
                 cachedCellElements[v] = cell;
@@ -5952,17 +6549,19 @@
             let idx = 0;
             for (let i = 0; i < str.length && idx < currentGraph.numVertices; i++) {
                 const char = str[i];
-                if (char >= '1' && char <= String(currentGraph.size)) {
-                    const val = parseInt(char);
-                    currentColors[idx] = val;
-                    precoloredMask[idx] = true;
-                    initialClues[idx] = val;
-                    idx++;
-                } else if (char === '0' || char === '.') {
+                if (char === '0' || char === '.') {
                     currentColors[idx] = 0;
                     precoloredMask[idx] = false;
                     initialClues[idx] = 0;
                     idx++;
+                } else {
+                    const val = charToColor(char, currentGraph.size);
+                    if (val > 0) {
+                        currentColors[idx] = val;
+                        precoloredMask[idx] = true;
+                        initialClues[idx] = val;
+                        idx++;
+                    }
                 }
             }
 
@@ -5970,39 +6569,63 @@
             updateDifficultyEvaluation();
             renderBoard();
             updateInspector();
-            logConsole(`Đã nạp đề Sudoku (${currentColors.filter(c => c > 0).length} số cho sẵn ban đầu).`, "success");
+            logConsole(`Đã nạp đề Sudoku ${currentGraph.variant} (${currentColors.filter(c => c > 0).length} số cho sẵn ban đầu).`, "success");
             saveGameStateToLocalStorage();
         }
 
         function generateNewPuzzle(level) {
-            logConsole(`Đang tạo ván mới cấp độ ${level.toUpperCase()}...`, "info");
+            const levelLabels = { easy: "Dễ", medium: "Vừa", hard: "Khó", expert: "Chuyên gia" };
+            logConsole(`Đang tạo ván mới ${currentGraph.variant} cấp độ ${levelLabels[level] || level.toUpperCase()}...`, "info");
             const gen = PuzzleGenerator.generate(currentGraph, level);
-            const str = gen.puzzle.map(c => c === 0 ? '.' : String(c)).join('');
+            const str = gen.puzzle.map(c => colorToChar(c)).join('');
             loadPuzzleString(str);
-            const levelLabels = { easy: "Dễ", medium: "Vừa", hard: "Khó", expert: "Siêu khó" };
             const diffTag = document.getElementById("board-diff-tag");
             if (diffTag) {
                 diffTag.textContent = levelLabels[level] || level.toUpperCase();
                 diffTag.className = `status-badge badge-${level}`;
             }
-            logConsole(`Tạo ván mới cấp độ ${levelLabels[level] || level.toUpperCase()} thành công (${gen.cluesCount} số cho sẵn).`, "success");
+            logConsole(`Tạo ván mới ${currentGraph.variant} cấp độ ${levelLabels[level] || level.toUpperCase()} thành công (${gen.cluesCount} số cho sẵn).`, "success");
         }
 
         function updateDifficultyEvaluation() {
             const scoreEl = document.getElementById("eval-score");
             if (!scoreEl || currentWorkspaceMode !== 'algorithm') return;
-            const evalResult = SmartDifficultyEvaluator.evaluate(currentGraph, currentColors);
+
+            // Đánh giá theo đề gốc (initialClues) nếu có để thanh độ khó không bị tụt về Dễ khi người chơi/thuật toán đang điền số
+            const sourceBoard = (!isCustomCreationMode && initialClues.length === currentGraph.numVertices && initialClues.some(c => c > 0))
+                ? initialClues
+                : currentColors;
+
+            const evalResult = SmartDifficultyEvaluator.evaluate(currentGraph, sourceBoard);
             scoreEl.textContent = `${evalResult.score} / 100`;
+
             const levelEl = document.getElementById("eval-level");
-            if (levelEl) levelEl.textContent = evalResult.levelName;
-            const satEl = document.getElementById("eval-sat8");
-            if (satEl) satEl.textContent = `${evalResult.satMaxCount} ô`;
+            if (levelEl) {
+                levelEl.textContent = evalResult.levelName;
+                levelEl.className = `status-badge ${evalResult.levelBadgeClass}`;
+            }
+
+            const cluesEl = document.getElementById("eval-clues");
+            if (cluesEl) cluesEl.textContent = `${evalResult.clueCount}/${currentGraph.numVertices}`;
+
             const straightEl = document.getElementById("eval-straight");
             if (straightEl) straightEl.textContent = `${evalResult.straightPct}%`;
+
             const btEl = document.getElementById("eval-backtracks");
-            if (btEl) btEl.textContent = `${evalResult.backtracks} bước`;
+            if (btEl) btEl.textContent = `${evalResult.backtracks}`;
+
             const fillEl = document.getElementById("diff-meter-fill");
-            if (fillEl) fillEl.style.width = `${evalResult.score}%`;
+            if (fillEl) {
+                fillEl.style.width = `${evalResult.score}%`;
+                fillEl.className = `diff-meter-fill ${evalResult.tierClass}`;
+            }
+
+            const scaleEl = document.getElementById("eval-scale-labels");
+            if (scaleEl) {
+                scaleEl.querySelectorAll("span[data-tier]").forEach(sp => {
+                    sp.classList.toggle("active-tier", sp.dataset.tier === evalResult.levelKey);
+                });
+            }
         }
 
         function updateSolvabilityCheck() {
@@ -6042,7 +6665,7 @@
             const snapshot = [...currentColors];
             solvabilityCheckTimer = setTimeout(() => {
                 solvabilityCheckTimer = null;
-                const sols = countSolutions(currentGraph, snapshot, 2);
+                const sols = countSolutions(currentGraph, snapshot, 2, currentGraph.size >= 10 ? 15000 : 45000);
                 if (sols === 0) {
                     bannerDeadlock?.classList.add("active");
                     if (statusBadge) {
@@ -6165,18 +6788,18 @@
                     renderKey = `V:${val}|H:${heatCount}`;
                 } else {
                     const cNotes = !isHeatmapActive && cornerNotes[v].size > 0
-                        ? Array.from(cornerNotes[v]).sort((a, b) => a - b).join("") : "";
+                        ? Array.from(cornerNotes[v]).sort((a, b) => a - b).join(",") : "";
                     const mNotes = !isHeatmapActive && centerNotes[v].size > 0
-                        ? Array.from(centerNotes[v]).sort((a, b) => a - b).join("") : "";
+                        ? Array.from(centerNotes[v]).sort((a, b) => a - b).join(",") : "";
                     let domKey = "";
                     if (showInspectorOverlays) {
                         sat = currentGraph.getSaturationDegree(v, currentColors);
                         avail = currentGraph.getAvailableColors(v, currentColors);
                         if (avail.length <= 4 && avail.length > 0 && cNotes === "" && mNotes === "") {
-                            domKey = avail.join("");
+                            domKey = avail.join(",");
                         }
                     }
-                    renderKey = `E|S:${sat}|D:${domKey}|C:${cNotes}|M:${mNotes}|H:${heatCount}`;
+                    renderKey = `E|S:${sat}|D:${domKey}|C:${cNotes}|M:${mNotes}|H:${heatCount}|N:${currentGraph.size}`;
                 }
 
                 if (cell._renderKey !== renderKey) {
@@ -6186,42 +6809,59 @@
                     if (val > 0) {
                         cell.textContent = String(val);
                     } else {
+                        // Phân tách hoàn toàn 2 vùng flex dọc: hàng trên chứa Bậc bão hòa (S<n>), vùng dưới chứa Số gợi ý / Ghi chú -> Không bao giờ đè nhau
                         if (showInspectorOverlays) {
+                            const satRow = document.createElement("div");
+                            satRow.className = "cell-sat-row";
                             const satBadge = document.createElement("span");
                             satBadge.className = "sat-badge";
-                            satBadge.textContent = String(sat);
-                            cell.appendChild(satBadge);
+                            satBadge.title = `Bậc bão hòa (DSATUR): ${sat}`;
+                            satBadge.textContent = `S${sat}`;
+                            satRow.appendChild(satBadge);
+                            cell.appendChild(satRow);
+                        }
 
-                            if (avail && avail.length <= 4 && avail.length > 0 && cornerNotes[v].size === 0 && centerNotes[v].size === 0) {
-                                const dGrid = document.createElement("div");
-                                dGrid.className = "domain-grid";
-                                for (let c = 1; c <= 9; c++) {
-                                    const dItem = document.createElement("div");
-                                    dItem.className = "domain-item";
-                                    if (avail.includes(c)) dItem.textContent = String(c);
-                                    dGrid.appendChild(dItem);
-                                }
-                                cell.appendChild(dGrid);
+                        const bodyArea = document.createElement("div");
+                        bodyArea.className = "cell-body-area";
+                        let hasBodyContent = false;
+
+                        if (showInspectorOverlays && avail && avail.length <= 4 && avail.length > 0 && cornerNotes[v].size === 0 && centerNotes[v].size === 0) {
+                            const dGrid = document.createElement("div");
+                            dGrid.className = `domain-grid${avail.length === 1 ? ' is-single' : ''}`;
+                            for (const c of avail) {
+                                const dItem = document.createElement("span");
+                                dItem.className = "domain-item";
+                                dItem.textContent = String(c);
+                                dGrid.appendChild(dItem);
                             }
+                            bodyArea.appendChild(dGrid);
+                            hasBodyContent = true;
                         }
 
                         if (cornerNotes[v].size > 0 && !isHeatmapActive) {
                             const cGrid = document.createElement("div");
-                            cGrid.className = "corner-notes-grid";
-                            for (let c = 1; c <= 9; c++) {
+                            const colsClass = currentGraph.size <= 4 ? 'notes-cols-2' : (currentGraph.size <= 9 ? 'notes-cols-3' : 'notes-cols-4');
+                            cGrid.className = `corner-notes-grid ${colsClass}`;
+                            for (let c = 1; c <= currentGraph.size; c++) {
                                 const dSpan = document.createElement("div");
                                 dSpan.className = "corner-note-digit";
                                 if (cornerNotes[v].has(c)) dSpan.textContent = String(c);
                                 cGrid.appendChild(dSpan);
                             }
-                            cell.appendChild(cGrid);
+                            bodyArea.appendChild(cGrid);
+                            hasBodyContent = true;
                         }
 
                         if (centerNotes[v].size > 0 && !isHeatmapActive) {
                             const cntDiv = document.createElement("div");
                             cntDiv.className = "center-notes-text";
-                            cntDiv.textContent = Array.from(centerNotes[v]).sort((a, b) => a - b).join("");
-                            cell.appendChild(cntDiv);
+                            cntDiv.textContent = Array.from(centerNotes[v]).sort((a, b) => a - b).join(currentGraph.size >= 10 ? " " : "");
+                            bodyArea.appendChild(cntDiv);
+                            hasBodyContent = true;
+                        }
+
+                        if (hasBodyContent || showInspectorOverlays) {
+                            cell.appendChild(bodyArea);
                         }
                     }
 
@@ -6233,11 +6873,10 @@
                     }
                 }
 
-                // Compute classes cleanly in one assignment
-                let cls = "cell";
-                if (currentGraph.isDiagonal) {
-                    const [r, c] = currentGraph.indexToCoords(v);
-                    if (r === c || r + c === currentGraph.size - 1) cls += " is-diagonal";
+                // Compute classes cleanly in one assignment (preserving dynamic box borders)
+                let cls = "cell" + (cell._borderCls || "");
+                if (val === 0 && (showInspectorOverlays || cornerNotes[v].size > 0 || centerNotes[v].size > 0)) {
+                    cls += " cell-empty-layout";
                 }
 
                 if (val > 0) {
@@ -6436,7 +7075,7 @@
             const avail = currentGraph.getAvailableColors(v, currentColors);
 
             if (idEl) idEl.textContent = `H${r+1} · C${c+1}`;
-            if (boxEl) boxEl.textContent = `Khối ${box+1}${currentGraph.isDiagonal && (r === c || r + c === currentGraph.size - 1) ? ' (✕)' : ''}`;
+            if (boxEl) boxEl.textContent = currentGraph.hasBoxes ? `Khối ${box+1}` : `Hàng/Cột`;
             if (satEl) satEl.textContent = `${sat} / ${currentGraph.size - 1}`;
 
             if (availWrap) {
@@ -7452,7 +8091,7 @@
         function handleImportTextChange() {
             const textarea = document.getElementById("import-textarea");
             const raw = textarea.value;
-            const clean = raw.replace(/[^0-9.]/g, '');
+            const clean = raw.replace(/[^0-9A-Ca-c.]/g, '');
             const targetLen = currentGraph.numVertices;
             const badge = document.getElementById("import-counter-badge");
             const fbBox = document.getElementById("import-feedback-box");
@@ -7465,6 +8104,7 @@
                 return;
             }
 
+            const validSquares = [16, 25, 36, 49, 64, 81, 100, 121, 144];
             if (clean.length === targetLen) {
                 badge.style.color = "#10b981";
                 fbBox.style.display = "block";
@@ -7472,14 +8112,15 @@
                 fbBox.style.color = "#10b981";
                 fbBox.style.border = "1px solid rgba(16, 185, 129, 0.3)";
                 fbBox.innerHTML = `✔ Độ dài hoàn hảo (${clean.length}/${targetLen} ký tự). Sẵn sàng nạp vào bàn cờ!`;
-            } else if ([16, 36, 81].includes(clean.length) && clean.length !== targetLen) {
-                const matchedVariant = clean.length === 16 ? '4x4' : (clean.length === 36 ? '6x6' : '9x9');
+            } else if (validSquares.includes(clean.length) && clean.length !== targetLen) {
+                const side = Math.round(Math.sqrt(clean.length));
+                const matchedVariant = `${side}x${side}`;
                 badge.style.color = "#f59e0b";
                 fbBox.style.display = "block";
                 fbBox.style.background = "rgba(245, 158, 11, 0.1)";
                 fbBox.style.color = "#f59e0b";
                 fbBox.style.border = "1px solid rgba(245, 158, 11, 0.3)";
-                fbBox.innerHTML = `⚠️ Phát hiện đề thuộc biến thể <b>${matchedVariant}</b> (${clean.length} ký tự). Ứng dụng sẽ tự động chuyển đổi biến thể tương ứng khi bạn bấm Nạp!`;
+                fbBox.innerHTML = `⚠️ Phát hiện đề thuộc kích thước <b>${matchedVariant}</b> (${clean.length} ký tự). Ứng dụng sẽ tự động chuyển đổi kích thước tương ứng khi bạn bấm Nạp!`;
             } else {
                 badge.style.color = clean.length > targetLen ? "#ef4444" : "#2563eb";
                 fbBox.style.display = "block";
@@ -7494,7 +8135,7 @@
 
         function sanitizeImportText() {
             const textarea = document.getElementById("import-textarea");
-            textarea.value = textarea.value.replace(/[^0-9.]/g, '');
+            textarea.value = textarea.value.replace(/[^0-9A-Ca-c.]/g, '');
             handleImportTextChange();
             logConsole("Đã lọc sạch các khoảng trắng và dòng mới khỏi chuỗi đề bài.", "info");
         }
@@ -7509,7 +8150,7 @@
 
         function confirmImportString() {
             const textarea = document.getElementById("import-textarea");
-            const clean = textarea.value.replace(/[^0-9.]/g, '');
+            const clean = textarea.value.replace(/[^0-9A-Ca-c.]/g, '');
 
             if (clean.length === 0) {
                 alert("Vui lòng dán chuỗi số đề bài trước khi bấm Nạp!");
@@ -7517,9 +8158,11 @@
             }
 
             let targetVariant = currentGraph.variant;
-            if (clean.length === 16 && currentGraph.numVertices !== 16) targetVariant = '4x4';
-            else if (clean.length === 36 && currentGraph.numVertices !== 36) targetVariant = '6x6';
-            else if (clean.length === 81 && currentGraph.numVertices !== 81) targetVariant = '9x9';
+            const validSquares = [16, 25, 36, 49, 64, 81, 100, 121, 144];
+            if (validSquares.includes(clean.length) && currentGraph.numVertices !== clean.length) {
+                const side = Math.round(Math.sqrt(clean.length));
+                targetVariant = `${side}x${side}`;
+            }
 
             if (targetVariant !== currentGraph.variant) {
                 switchVariant(targetVariant);
@@ -7533,10 +8176,7 @@
             // Kiểm tra trùng số của đề bài
             const testColors = new Array(currentGraph.numVertices).fill(0);
             for (let i = 0; i < currentGraph.numVertices; i++) {
-                const ch = clean[i];
-                if (ch >= '1' && ch <= String(currentGraph.size)) {
-                    testColors[i] = parseInt(ch);
-                }
+                testColors[i] = charToColor(clean[i], currentGraph.size);
             }
             const conflicts = currentGraph.validatePrecoloring(testColors);
             if (conflicts.length > 0) {
@@ -7556,7 +8196,7 @@
         }
 
         function exportCurrentString() {
-            const str = currentColors.map(c => c === 0 ? '.' : String(c)).join('');
+            const str = currentColors.map(c => colorToChar(c)).join('');
             navigator.clipboard.writeText(str).then(() => {
                 showGenericModal("Sao Chép Thành Công", `Đã sao chép mã chuỗi đề (${str.length} ký tự) vào clipboard của bạn:\n\n${str}`);
             }).catch(() => {
@@ -7825,10 +8465,10 @@
             redoStack.length = 0;
 
             if (initialString && typeof initialString === 'string') {
-                const clean = initialString.replace(/[^0-9.]/g, '');
+                const clean = initialString.replace(/[^0-9A-Ca-c.]/g, '');
                 for (let i = 0; i < currentGraph.numVertices; i++) {
                     const ch = clean[i] || '0';
-                    currentColors[i] = (ch >= '1' && ch <= String(currentGraph.size)) ? parseInt(ch) : 0;
+                    currentColors[i] = charToColor(ch, currentGraph.size);
                     precoloredMask[i] = false;
                     initialClues[i] = 0;
                 }
@@ -7895,7 +8535,7 @@
                 if (!b.vertices.some(v => colors[v] > 0)) emptyBoxes.push(idx + 1);
             });
 
-            const minRecommendedClues = graph.variant === '4x4' ? 4 : (graph.variant === '6x6' ? 10 : 17);
+            const minRecommendedClues = SmartDifficultyEvaluator.getTierSpec('expert', graph.variant).minClues;
             const advice = [];
 
             if (conflicts.length > 0) {
@@ -7955,8 +8595,9 @@
             }
 
             let sols = 2;
-            if (clues >= (graph.variant === '4x4' ? 3 : (graph.variant === '6x6' ? 7 : 11))) {
-                sols = countSolutions(graph, colors, 2);
+            const checkThreshold = Math.max(3, Math.floor(minRecommendedClues * 0.65));
+            if (clues >= checkThreshold) {
+                sols = countSolutions(graph, colors, 2, graph.size >= 10 ? 15000 : 45000);
             }
 
             if (sols === 0) {
@@ -8095,6 +8736,21 @@
             const diffBar = document.getElementById("custom-diff-meter-fill");
             if (diffBar) {
                 diffBar.style.width = analysis.evalRes ? `${analysis.evalRes.score}%` : "0%";
+                diffBar.className = `diff-meter-fill ${analysis.evalRes ? analysis.evalRes.tierClass : targetSpec.tierClass}`;
+            }
+
+            const targetZoneEl = document.getElementById("custom-diff-target-zone");
+            if (targetZoneEl) {
+                targetZoneEl.style.left = `${targetSpec.zoneLeft}%`;
+                targetZoneEl.style.width = "25%";
+            }
+
+            const customScaleEl = document.getElementById("custom-scale-labels");
+            if (customScaleEl) {
+                const activeKey = analysis.evalRes ? analysis.evalRes.levelKey : targetSpec.key;
+                customScaleEl.querySelectorAll("span[data-tier]").forEach(sp => {
+                    sp.classList.toggle("active-tier", sp.dataset.tier === activeKey);
+                });
             }
 
             const cluesEl = document.getElementById("custom-stat-clues");
@@ -8146,7 +8802,7 @@
 
             const solved = solRes.solution;
             let working = [...currentColors];
-            const minUniqueClues = currentGraph.variant === '4x4' ? 4 : (currentGraph.variant === '6x6' ? 8 : 17);
+            const minUniqueClues = SmartDifficultyEvaluator.getTierSpec('expert', currentGraph.variant).minClues;
 
             // Bước 1: Nếu chưa đạt 1 nghiệm duy nhất, bổ sung số cho tới khi đạt 1 nghiệm duy nhất
             if (countSolutions(currentGraph, working, 2) !== 1) {
@@ -8317,7 +8973,7 @@
             const input = document.getElementById("save-board-name-input");
             const name = (input ? input.value.trim() : "") || `Bàn cờ tự tạo ${new Date().toLocaleDateString('vi-VN')}`;
             const clues = currentColors.filter(c => c > 0).length;
-            const boardStr = currentColors.map(c => c === 0 ? '.' : String(c)).join('');
+            const boardStr = currentColors.map(c => colorToChar(c)).join('');
             const sols = countSolutions(currentGraph, currentColors, 2);
             const evalRes = sols === 1 ? SmartDifficultyEvaluator.evaluate(currentGraph, currentColors) : null;
 
@@ -8499,24 +9155,19 @@
 
                 const miniGrid = document.createElement("div");
                 miniGrid.className = "mini-board-preview";
-                const totalCells = (b.variant === '4x4') ? 16 : ((b.variant === '6x6') ? 36 : 81);
-                if (b.variant === '4x4') {
-                    miniGrid.style.gridTemplateColumns = 'repeat(4, 5px)';
-                    miniGrid.style.gridTemplateRows = 'repeat(4, 5px)';
-                } else if (b.variant === '6x6') {
-                    miniGrid.style.gridTemplateColumns = 'repeat(6, 4px)';
-                    miniGrid.style.gridTemplateRows = 'repeat(6, 4px)';
-                } else {
-                    miniGrid.style.gridTemplateColumns = 'repeat(9, 3px)';
-                    miniGrid.style.gridTemplateRows = 'repeat(9, 3px)';
-                }
+                const parsedVar = SudokuGraph.parseVariant(b.variant || '9x9');
+                const bSize = parsedVar.size;
+                const totalCells = bSize * bSize;
+                const dotPx = bSize <= 4 ? 5 : (bSize <= 6 ? 4 : (bSize <= 9 ? 3 : 2));
+                miniGrid.style.gridTemplateColumns = `repeat(${bSize}, ${dotPx}px)`;
+                miniGrid.style.gridTemplateRows = `repeat(${bSize}, ${dotPx}px)`;
 
                 const str = b.string || "";
                 for (let i = 0; i < totalCells; i++) {
                     const dot = document.createElement("div");
                     dot.className = "mini-board-dot";
                     const ch = str[i] || '.';
-                    if (ch >= '1' && ch <= '9') dot.classList.add("filled");
+                    if (charToColor(ch, bSize) > 0) dot.classList.add("filled");
                     miniGrid.appendChild(dot);
                 }
 
@@ -8849,8 +9500,9 @@
             const [r, c] = currentGraph.indexToCoords(v);
             const N = currentGraph.size;
 
-            if (e.key >= '1' && e.key <= String(N)) {
-                handleNumberInput(parseInt(e.key));
+            if (e.key >= '1' && e.key <= '9') {
+                const num = parseInt(e.key, 10);
+                if (num <= N) handleNumberInput(num);
             } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
                 handleErase();
             } else if (!isCustomCreationMode && (e.key === ' ' || e.code === 'Space')) {
