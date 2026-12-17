@@ -761,6 +761,15 @@
             font-size: 0.85rem;
         }
 
+        .menu-pill-btn:disabled,
+        .menu-pill-btn[disabled] {
+            opacity: 0.38;
+            cursor: not-allowed;
+            pointer-events: none;
+            box-shadow: none;
+            transform: none;
+        }
+
         .menu-resume-chip {
             padding: 0.68rem 1.05rem;
             border-radius: 14px;
@@ -770,22 +779,28 @@
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            display: none;
+            display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.6rem;
             box-shadow: var(--shadow-sm);
-            transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+            transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
         }
 
-        .menu-resume-chip.visible {
-            display: flex;
-        }
-
-        .menu-resume-chip:hover {
+        .menu-resume-chip:hover:not(:disabled) {
             border-color: var(--accent);
             transform: translateY(-1px);
             box-shadow: var(--shadow);
+        }
+
+        .menu-resume-chip:disabled,
+        .menu-resume-chip.is-disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            box-shadow: none;
+            transform: none;
         }
 
         .menu-resume-meta {
@@ -1003,7 +1018,7 @@
         }
 
         .mode-diff-pill {
-            padding: 0.4rem 0.35rem;
+            padding: 0.42rem 0.35rem;
             border-radius: 9999px;
             border: 1px solid var(--border-thin);
             background: var(--bg-elevated);
@@ -1012,13 +1027,26 @@
             font-weight: 600;
             cursor: pointer;
             text-align: center;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
 
         .mode-diff-pill:hover {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+        }
+
+        .mode-diff-pill.active {
             background: var(--accent);
             color: var(--accent-contrast);
             border-color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mode-diff-hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.35rem;
         }
 
         .mode-tags-row {
@@ -1728,44 +1756,69 @@
             opacity: 0.55;
         }
 
-        /* Saturation Degree Badge in Inspector Mode */
+        /* Saturation Degree Badge in Inspector Mode (strictly confined to top strip) */
         .sat-badge {
             position: absolute;
             top: 2px;
-            right: 3px;
+            right: 2px;
+            height: 13px;
             font-family: var(--font-mono);
-            font-size: 0.62rem;
+            font-size: 0.54rem;
             font-weight: 700;
-            padding: 1px 3px;
+            padding: 0 3px;
             border-radius: 3px;
             background: var(--bg-secondary);
+            border: 1px solid var(--border-thin);
             color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             line-height: 1;
+            letter-spacing: -0.02em;
             pointer-events: none;
+            z-index: 2;
         }
 
-        /* Mini candidate grid */
-        .domain-grid {
+        .sat-badge.is-single {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .sat-badge.is-deadlock {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Unified non-overlapping candidate container strictly BELOW sat-badge */
+        .domain-list {
             position: absolute;
-            top: 2px;
+            top: 16px;
             left: 2px;
             right: 2px;
             bottom: 2px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            align-content: center;
+            justify-content: center;
+            gap: 1px 4px;
             pointer-events: none;
+            overflow: hidden;
         }
 
         .domain-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.6rem;
-            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            color: var(--text-main);
+            opacity: 0.78;
             font-weight: 600;
-            line-height: 1;
+            line-height: 1.08;
         }
+
+        .grid-4x4 .domain-item { font-size: 0.78rem; }
+        .grid-6x6 .domain-item { font-size: 0.7rem; }
 
         .corner-notes-grid {
             position: absolute;
@@ -1777,6 +1830,19 @@
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: repeat(3, 1fr);
             pointer-events: none;
+        }
+
+        /* Offset manual notes below top sat-badge strip in Algorithm mode */
+        body.workspace-algorithm .corner-notes-grid {
+            top: 15px;
+        }
+
+        body.workspace-algorithm .center-notes-text {
+            top: 16px;
+            bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .corner-note-digit {
@@ -2600,12 +2666,12 @@
 
             <!-- Màn hình chính của Main Menu -->
             <div class="menu-home-panel" id="menu-home-panel">
-                <button class="menu-resume-chip" id="menu-resume-chip" onclick="resumeSavedSessionFromMenu()">
+                <button class="menu-resume-chip is-disabled" id="menu-resume-chip" onclick="resumeSavedSessionFromMenu()" disabled aria-disabled="true" title="Chưa có ván chơi dang dở">
                     <span style="display:inline-flex; align-items:center; gap:0.45rem;">
                         <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="currentColor" stroke-width="1.5"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                        <span>Tiếp tục ván dở</span>
+                        <span>Tiếp tục ván chơi</span>
                     </span>
-                    <span class="menu-resume-meta" id="menu-resume-meta">Đang lưu</span>
+                    <span class="menu-resume-meta" id="menu-resume-meta">Chưa có ván dở</span>
                 </button>
 
                 <div class="menu-pill-stack">
@@ -2675,14 +2741,15 @@
                             <p>Giao diện tinh gọn, không xao nhãng, tập trung hoàn toàn vào suy luận logic.</p>
                         </div>
                         <div>
-                            <div class="mode-diff-row">
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'easy')">Dễ</button>
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'medium')">Vừa</button>
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'hard')">Khó</button>
-                                <button class="mode-diff-pill" onclick="enterGameMode('classic', 'expert')">Siêu khó</button>
+                            <div class="mode-diff-hint" id="classic-diff-hint">Chọn độ khó trước khi bắt đầu:</div>
+                            <div class="mode-diff-row" data-mode-diff-group="classic">
+                                <button class="mode-diff-pill" data-diff="easy" onclick="selectModeDifficulty('classic', 'easy')">Dễ</button>
+                                <button class="mode-diff-pill" data-diff="medium" onclick="selectModeDifficulty('classic', 'medium')">Vừa</button>
+                                <button class="mode-diff-pill" data-diff="hard" onclick="selectModeDifficulty('classic', 'hard')">Khó</button>
+                                <button class="mode-diff-pill" data-diff="expert" onclick="selectModeDifficulty('classic', 'expert')">Chuyên gia</button>
                             </div>
-                            <button class="menu-pill-btn primary" style="margin-top:0.75rem; padding:0.72rem 1.2rem; font-size:0.86rem;" onclick="enterGameMode('classic')">
-                                <span>Vào chơi ngay</span>
+                            <button class="menu-pill-btn primary" id="btn-start-classic" style="margin-top:0.75rem; padding:0.72rem 1.2rem; font-size:0.86rem;" onclick="startSelectedMode('classic')" disabled>
+                                <span>Bắt đầu chơi</span>
                                 <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </button>
                         </div>
@@ -2710,13 +2777,15 @@
                             <p>Quan sát tô màu đồ thị từng bước với Welsh-Powell, DSATUR và quay lui.</p>
                         </div>
                         <div>
-                            <div class="mode-tags-row">
-                                <span class="mode-feature-chip">DSATUR</span>
-                                <span class="mode-feature-chip">Cây quay lui</span>
-                                <span class="mode-feature-chip">So sánh</span>
+                            <div class="mode-diff-hint" id="algorithm-diff-hint">Chọn độ khó trước khi bắt đầu:</div>
+                            <div class="mode-diff-row" data-mode-diff-group="algorithm">
+                                <button class="mode-diff-pill" data-diff="easy" onclick="selectModeDifficulty('algorithm', 'easy')">Dễ</button>
+                                <button class="mode-diff-pill" data-diff="medium" onclick="selectModeDifficulty('algorithm', 'medium')">Vừa</button>
+                                <button class="mode-diff-pill" data-diff="hard" onclick="selectModeDifficulty('algorithm', 'hard')">Khó</button>
+                                <button class="mode-diff-pill" data-diff="expert" onclick="selectModeDifficulty('algorithm', 'expert')">Chuyên gia</button>
                             </div>
-                            <button class="menu-pill-btn primary" style="margin-top:0.75rem; padding:0.72rem 1.2rem; font-size:0.86rem;" onclick="enterGameMode('algorithm')">
-                                <span>Mở Phòng Lab</span>
+                            <button class="menu-pill-btn primary" id="btn-start-algorithm" style="margin-top:0.75rem; padding:0.72rem 1.2rem; font-size:0.86rem;" onclick="startSelectedMode('algorithm')" disabled>
+                                <span>Bắt đầu chơi</span>
                                 <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </button>
                         </div>
@@ -5235,9 +5304,17 @@
         // Quản lý LocalStorage (Lưu & Phục hồi trạng thái game)
         function saveGameStateToLocalStorage() {
             try {
-                if (isTimeTravelMode || isSimRunning) return; // Không ghi đè khi đang tua lại hoặc mô phỏng
+                if (!hasActivePlaySession || isTimeTravelMode || isSimRunning || isCustomCreationMode) return;
+                const isSolved = !currentColors.some(c => c === 0) && currentGraph.validatePrecoloring(currentColors).length === 0;
+                if (isSolved) {
+                    hasActivePlaySession = false;
+                    localStorage.removeItem(STORAGE_KEY);
+                    return;
+                }
                 const state = {
-                    version: 1,
+                    version: 2,
+                    inProgress: true,
+                    workspaceMode: currentWorkspaceMode === 'algorithm' ? 'algorithm' : 'classic',
                     timestamp: new Date().toISOString(),
                     variant: currentGraph.variant,
                     currentColors: currentColors,
@@ -5255,12 +5332,23 @@
             }
         }
 
-        function loadGameStateFromLocalStorage() {
+        function hasValidResumableSession() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return false;
+                if (!raw) return null;
                 const data = JSON.parse(raw);
-                if (!data || !data.variant || !Array.isArray(data.currentColors)) return false;
+                if (!data || data.inProgress !== true || !data.variant || !Array.isArray(data.currentColors)) return null;
+                if (!data.currentColors.some(c => c === 0)) return null;
+                return data;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function loadGameStateFromLocalStorage() {
+            try {
+                const data = hasValidResumableSession();
+                if (!data) return false;
 
                 if (currentGraph.variant !== data.variant) {
                     currentGraph = new SudokuGraph(data.variant);
@@ -5279,12 +5367,14 @@
 
                 timerSeconds = data.timerSeconds || 0;
                 mistakeCount = data.mistakeCount || 0;
-                document.getElementById("mistake-count").textContent = String(mistakeCount);
+                const mistakeEl = document.getElementById("mistake-count");
+                if (mistakeEl) mistakeEl.textContent = String(mistakeCount);
 
                 undoStack.length = 0;
                 redoStack.length = 0;
                 selectedVertex = null;
                 conflictHeatmapData = new Array(currentGraph.numVertices).fill(0);
+                hasActivePlaySession = true;
 
                 const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
                 const secs = String(timerSeconds % 60).padStart(2, '0');
@@ -5340,6 +5430,8 @@
         }
 
         let currentWorkspaceMode = 'classic'; // 'classic' | 'algorithm' | 'custom'
+        let hasActivePlaySession = false;
+        let selectedModeDifficulty = { classic: null, algorithm: null };
         let cachedCellElements = [];
         let cachedNumpadCounts = [];
         let cachedNumpadBtns = [];
@@ -5362,9 +5454,10 @@
 
             const hasSavedGame = loadGameStateFromLocalStorage();
             if (!hasSavedGame) {
-                loadPuzzleString(SAMPLE_PUZZLES.easy, '9x9');
+                hasActivePlaySession = false;
+                loadPuzzleString(SAMPLE_PUZZLES.easy, '9x9', true);
             }
-            updateMenuResumeChip(hasSavedGame);
+            updateMenuResumeChip();
             stopTimer();
             showMainMenu(true);
         }
@@ -5533,30 +5626,73 @@
             }
         }
 
-        function updateMenuResumeChip(hasSavedOverride = null) {
+        function updateMenuResumeChip() {
             const resumeChip = document.getElementById("menu-resume-chip");
             const metaEl = document.getElementById("menu-resume-meta");
             if (!resumeChip) return;
 
-            let raw = null;
-            try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-            const hasSaved = hasSavedOverride !== null ? hasSavedOverride : !!raw;
-            resumeChip.classList.toggle("visible", hasSaved);
+            const data = hasValidResumableSession();
+            const canResume = !!data;
 
-            if (hasSaved && raw && metaEl) {
-                try {
-                    const data = JSON.parse(raw);
-                    const total = Array.isArray(data.currentColors) ? data.currentColors.length : 81;
-                    const filled = Array.isArray(data.currentColors) ? data.currentColors.filter(c => c > 0).length : 0;
+            resumeChip.disabled = !canResume;
+            resumeChip.setAttribute("aria-disabled", String(!canResume));
+            resumeChip.classList.toggle("is-disabled", !canResume);
+            resumeChip.title = canResume ? "Tiếp tục ván đang chơi dang dở" : "Chưa có ván chơi dang dở";
+
+            if (metaEl) {
+                if (canResume) {
+                    const total = data.currentColors.length || 81;
+                    const filled = data.currentColors.filter(c => c > 0).length;
                     const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
                     const sec = data.timerSeconds || 0;
                     const mm = String(Math.floor(sec / 60)).padStart(2, '0');
                     const ss = String(sec % 60).padStart(2, '0');
                     metaEl.textContent = `${pct}% · ${mm}:${ss}`;
-                } catch (e) {
-                    metaEl.textContent = "Đang lưu";
+                } else {
+                    metaEl.textContent = "Chưa có ván dở";
                 }
             }
+        }
+
+        function resetModeSelectionState() {
+            selectedModeDifficulty.classic = null;
+            selectedModeDifficulty.algorithm = null;
+            document.querySelectorAll('.mode-diff-pill').forEach(btn => btn.classList.remove('active'));
+
+            const classicBtn = document.getElementById('btn-start-classic');
+            const algoBtn = document.getElementById('btn-start-algorithm');
+            if (classicBtn) classicBtn.disabled = true;
+            if (algoBtn) algoBtn.disabled = true;
+
+            const classicHint = document.getElementById('classic-diff-hint');
+            const algoHint = document.getElementById('algorithm-diff-hint');
+            if (classicHint) classicHint.textContent = "Chọn độ khó trước khi bắt đầu:";
+            if (algoHint) algoHint.textContent = "Chọn độ khó trước khi bắt đầu:";
+        }
+
+        function selectModeDifficulty(mode, diff) {
+            if (mode !== 'classic' && mode !== 'algorithm') return;
+            selectedModeDifficulty[mode] = diff;
+
+            const group = document.querySelector(`[data-mode-diff-group="${mode}"]`);
+            if (group) {
+                group.querySelectorAll('.mode-diff-pill').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.diff === diff);
+                });
+            }
+
+            const startBtn = document.getElementById(mode === 'classic' ? 'btn-start-classic' : 'btn-start-algorithm');
+            if (startBtn) startBtn.disabled = false;
+
+            const levelNames = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó', expert: 'Chuyên gia' };
+            const hintEl = document.getElementById(mode === 'classic' ? 'classic-diff-hint' : 'algorithm-diff-hint');
+            if (hintEl) hintEl.textContent = `Đã chọn cấp độ: ${levelNames[diff] || diff}`;
+        }
+
+        function startSelectedMode(mode) {
+            const diff = selectedModeDifficulty[mode];
+            if (!diff) return;
+            enterGameMode(mode, diff);
         }
 
         function enterDailyFromMenu() {
@@ -5622,6 +5758,7 @@
         }
 
         function showModeSelection() {
+            resetModeSelectionState();
             const menu = document.getElementById("main-menu-screen");
             const home = document.getElementById("menu-home-panel");
             const modePanel = document.getElementById("menu-mode-select");
@@ -5631,6 +5768,7 @@
         }
 
         function hideModeSelection() {
+            resetModeSelectionState();
             const menu = document.getElementById("main-menu-screen");
             const home = document.getElementById("menu-home-panel");
             const modePanel = document.getElementById("menu-mode-select");
@@ -5665,6 +5803,7 @@
         function enterGameMode(mode = 'classic', difficulty = null) {
             isCustomCreationMode = false;
             customBoardEditingId = null;
+            hasActivePlaySession = true;
             const customBanner = document.getElementById("custom-creation-banner");
             if (customBanner) customBanner.style.display = "none";
 
@@ -5688,17 +5827,17 @@
                 updateInspector();
                 updateDifficultyEvaluation();
                 updateSolvabilityCheck();
+                saveGameStateToLocalStorage();
             }
             startTimer();
         }
 
         function resumeSavedSessionFromMenu() {
+            const savedData = hasValidResumableSession();
+            if (!savedData) return;
             const restored = loadGameStateFromLocalStorage();
-            if (!restored) {
-                enterGameMode('classic', 'easy');
-                return;
-            }
-            enterGameMode('classic');
+            if (!restored) return;
+            enterGameMode(savedData.workspaceMode === 'algorithm' ? 'algorithm' : 'classic');
         }
 
         function enterCustomBuilderFromMenu() {
@@ -5919,7 +6058,7 @@
             container.appendChild(frag);
         }
 
-        function loadPuzzleString(str, variant = currentGraph.variant) {
+        function loadPuzzleString(str, variant = currentGraph.variant, skipSave = false) {
             if (currentGraph.variant !== variant) {
                 switchVariant(variant);
                 return;
@@ -5971,7 +6110,7 @@
             renderBoard();
             updateInspector();
             logConsole(`Đã nạp đề Sudoku (${currentColors.filter(c => c > 0).length} số cho sẵn ban đầu).`, "success");
-            saveGameStateToLocalStorage();
+            if (!skipSave) saveGameStateToLocalStorage();
         }
 
         function generateNewPuzzle(level) {
@@ -6176,7 +6315,7 @@
                             domKey = avail.join("");
                         }
                     }
-                    renderKey = `E|S:${sat}|D:${domKey}|C:${cNotes}|M:${mNotes}|H:${heatCount}`;
+                    renderKey = `E|S:${sat}|A:${avail ? avail.length : -1}|D:${domKey}|C:${cNotes}|M:${mNotes}|H:${heatCount}`;
                 }
 
                 if (cell._renderKey !== renderKey) {
@@ -6189,19 +6328,22 @@
                         if (showInspectorOverlays) {
                             const satBadge = document.createElement("span");
                             satBadge.className = "sat-badge";
-                            satBadge.textContent = String(sat);
+                            if (avail && avail.length === 1) satBadge.classList.add("is-single");
+                            else if (avail && avail.length === 0) satBadge.classList.add("is-deadlock");
+                            satBadge.textContent = `S${sat}`;
+                            satBadge.title = `Bậc bão hòa (Saturation Degree): ${sat}`;
                             cell.appendChild(satBadge);
 
                             if (avail && avail.length <= 4 && avail.length > 0 && cornerNotes[v].size === 0 && centerNotes[v].size === 0) {
-                                const dGrid = document.createElement("div");
-                                dGrid.className = "domain-grid";
-                                for (let c = 1; c <= 9; c++) {
-                                    const dItem = document.createElement("div");
+                                const dList = document.createElement("div");
+                                dList.className = "domain-list";
+                                for (let i = 0; i < avail.length; i++) {
+                                    const dItem = document.createElement("span");
                                     dItem.className = "domain-item";
-                                    if (avail.includes(c)) dItem.textContent = String(c);
-                                    dGrid.appendChild(dItem);
+                                    dItem.textContent = String(avail[i]);
+                                    dList.appendChild(dItem);
                                 }
-                                cell.appendChild(dGrid);
+                                cell.appendChild(dList);
                             }
                         }
 
@@ -6651,6 +6793,8 @@
             const conflicts = currentGraph.validatePrecoloring(currentColors);
             if (conflicts.length === 0) {
                 stopTimer();
+                hasActivePlaySession = false;
+                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
                 showGenericModal("🎉 XIN CHÚC MỪNG!", 
                     `Bạn đã hoàn thành xuất sắc ván chơi Sudoku!\n\n` +
                     `• Thời gian hoàn thành: ${document.getElementById("game-timer").textContent.replace('⏱ ', '')}\n` +
@@ -8402,6 +8546,7 @@
             isCustomCreationMode = false;
             customBoardEditingId = null;
             customBoardPreviousState = null;
+            hasActivePlaySession = true;
 
             const banner = document.getElementById("custom-creation-banner");
             if (banner) banner.style.display = "none";
@@ -8588,6 +8733,7 @@
             openWorkspaceShell();
             isCustomCreationMode = false;
             customBoardEditingId = null;
+            hasActivePlaySession = true;
             const banner = document.getElementById("custom-creation-banner");
             if (banner) banner.style.display = "none";
 
@@ -8884,7 +9030,7 @@
         });
 
         window.addEventListener("beforeunload", () => {
-            if (!isCustomCreationMode) saveGameStateToLocalStorage();
+            if (hasActivePlaySession && !isCustomCreationMode) saveGameStateToLocalStorage();
         });
     </script>
 </body>
