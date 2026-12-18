@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="css/menu.css">
     <link rel="stylesheet" href="css/game.css">
 </head>
-<body data-theme="light">
+<body data-theme="light" data-mobile-tab="board">
 
     <!-- =======================================================================
          MAIN MENU SCREEN (ARCHITECTURAL MINIMALISM)
@@ -328,6 +328,15 @@
                 </button>
             </div>
         </header>
+
+        <!-- Mobile / Compact Tablet Panel Switcher (Algorithm & Custom Modes) -->
+        <div class="mobile-panel-tabs" id="mobile-panel-tabs" aria-label="Chuyển bảng điều khiển trên màn hình nhỏ">
+            <div class="segmented-control">
+                <button type="button" id="mob-tab-board" class="active" onclick="switchMobilePanelTab('board')">Bàn cờ</button>
+                <button type="button" id="mob-tab-left" onclick="switchMobilePanelTab('left')">Thuật toán</button>
+                <button type="button" id="mob-tab-right" onclick="switchMobilePanelTab('right')">Chi tiết</button>
+            </div>
+        </div>
 
         <!-- Main Layout -->
         <div class="layout-container">

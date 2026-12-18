@@ -325,6 +325,7 @@ function runSelectedAlgorithmPipeline() {
         currentColors = res.solution;
         if (res.conflictCount) conflictHeatmapData = res.conflictCount;
         SoundManager.game.solveSuccess();
+        if (window.innerWidth <= 1040) switchMobilePanelTab('board', true);
         updateSolvabilityCheck();
         renderBoard();
         updateInspector();

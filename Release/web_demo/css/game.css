@@ -1,28 +1,46 @@
 /* =====================================================================
- * ADAPTIVE LAYOUTS BY WORKSPACE MODE
+ * ADAPTIVE VIEWPORT-FIT LAYOUTS (ZERO PAGE SCROLL ON PC & MOBILE)
  * ===================================================================== */
+.mobile-panel-tabs {
+    display: none;
+    flex-shrink: 0;
+    padding: 0.35rem 0.65rem 0;
+    justify-content: center;
+}
+
+.mobile-panel-tabs .segmented-control {
+    width: 100%;
+    max-width: 460px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+}
+
 .layout-container {
     flex: 1;
+    min-height: 0;
     max-width: 1460px;
     width: 100%;
     margin: 0 auto;
-    padding: 1rem 1.25rem;
+    padding: 0.55rem 1rem;
     display: grid;
-    grid-template-columns: 280px 1fr 310px;
-    gap: 1.15rem;
-    align-items: start;
+    grid-template-columns: 270px 1fr 300px;
+    gap: 0.9rem;
+    align-items: stretch;
+    overflow: hidden;
 }
 
 /* Classic Mode: Pure centered distraction-free layout (Zero sidebars!) */
 body.workspace-classic .layout-container {
     max-width: 600px;
     grid-template-columns: 1fr;
-    padding: 0.85rem 1rem 1.25rem;
+    padding: 0.45rem 0.85rem 0.6rem;
     align-content: center;
 }
 body.workspace-classic .sidebar-left,
 body.workspace-classic .sidebar-right,
-body.workspace-classic .algo-only {
+body.workspace-classic .algo-only,
+body.workspace-classic .mobile-panel-tabs {
     display: none !important;
 }
 body:not(.workspace-classic) .classic-only {
@@ -35,7 +53,7 @@ body.workspace-classic #solvability-status-badge {
 /* Custom Builder Mode: 3-column layout */
 body.workspace-custom .layout-container {
     max-width: 1380px;
-    grid-template-columns: 265px 1fr 340px;
+    grid-template-columns: 260px 1fr 330px;
 }
 body.workspace-custom .play-only,
 body.workspace-custom .algo-only,
@@ -49,56 +67,78 @@ body:not(.workspace-custom) .custom-only {
 @media (max-width: 1240px) {
     .layout-container,
     body.workspace-custom .layout-container {
-        grid-template-columns: 260px 1fr 290px;
+        grid-template-columns: 250px 1fr 275px;
+        gap: 0.75rem;
     }
 }
 
-@media (max-width: 1100px) {
-    .layout-container,
-    body.workspace-custom .layout-container {
-        grid-template-columns: 260px 1fr;
+/* Mobile & Compact Tablet: Tabbed single-screen layout (Zero vertical scrolling!) */
+@media (max-width: 1040px) {
+    body:not(.workspace-classic) .mobile-panel-tabs {
+        display: flex;
     }
-    .sidebar-right {
-        grid-column: span 2;
-    }
-}
 
-@media (max-width: 860px) {
     .layout-container,
     body.workspace-classic .layout-container,
     body.workspace-custom .layout-container {
         grid-template-columns: 1fr;
+        padding: 0.4rem 0.65rem 0.55rem;
+        gap: 0;
     }
-    .sidebar-right {
-        grid-column: span 1;
+
+    body:not(.workspace-classic)[data-mobile-tab="board"] .sidebar-left,
+    body:not(.workspace-classic)[data-mobile-tab="board"] .sidebar-right {
+        display: none !important;
+    }
+
+    body:not(.workspace-classic)[data-mobile-tab="left"] .center-area,
+    body:not(.workspace-classic)[data-mobile-tab="left"] .sidebar-right {
+        display: none !important;
+    }
+
+    body:not(.workspace-classic)[data-mobile-tab="right"] .center-area,
+    body:not(.workspace-classic)[data-mobile-tab="right"] .sidebar-left {
+        display: none !important;
+    }
+
+    body:not(.workspace-classic) .sidebar {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
     }
 }
 
-/* Sidebar Panels */
+/* Sidebar Panels (Internal scroll only when viewport is very short) */
 .sidebar {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.6rem;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-right: 2px;
 }
 
 .card {
     background: var(--bg-card);
-    border-radius: 0.75rem;
-    padding: 1rem;
+    border-radius: 0.7rem;
+    padding: 0.72rem 0.8rem;
     border: 1px solid var(--border-thin);
     box-shadow: var(--shadow);
+    flex-shrink: 0;
 }
 
 .card-header {
-    font-size: 0.88rem;
+    font-size: 0.83rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     color: var(--text-main);
     border-bottom: 1px solid var(--border-thin);
-    padding-bottom: 0.45rem;
+    padding-bottom: 0.35rem;
 }
 
 .card-header span {
@@ -107,21 +147,26 @@ body:not(.workspace-custom) .custom-only {
     gap: 0.4rem;
 }
 
-/* Center Column: Game & Board */
+/* Center Column: Game & Board (Fits 100% inside remaining viewport height) */
 .center-area {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.65rem;
+    justify-content: center;
+    gap: 0.42rem;
     width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .game-meta-wrap {
     width: 100%;
-    max-width: 484px;
+    max-width: min(470px, 94vw);
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.32rem;
+    flex-shrink: 0;
 }
 
 .status-bar {
@@ -224,20 +269,29 @@ body:not(.workspace-custom) .custom-only {
     text-align: right;
 }
 
-/* Banner cảnh báo xung đột, deadlock & time-travel */
+/* Floating alert toast: xuất hiện nổi gọn, KHÔNG đẩy bàn cờ xuống gây cuộn trang */
 .violation-banner {
-    width: 100%;
-    max-width: 484px;
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: min(460px, 92vw);
     background: var(--danger-bg);
     border: 1px solid var(--danger);
     color: var(--danger);
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.55rem;
-    font-size: 0.78rem;
+    padding: 0.36rem 0.78rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
     font-weight: 600;
     display: none;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 0.4rem;
+    box-shadow: var(--shadow);
+    z-index: 60;
+    pointer-events: none;
+    text-align: center;
 }
 
 .violation-banner.active {
@@ -246,29 +300,32 @@ body:not(.workspace-custom) .custom-only {
 
 .timetravel-banner {
     width: 100%;
-    max-width: 484px;
+    max-width: min(470px, 94vw);
     background: var(--info-soft-bg);
     border: 1px solid var(--info-soft);
     color: var(--info-soft);
-    padding: 0.5rem 0.75rem;
+    padding: 0.35rem 0.65rem;
     border-radius: 0.55rem;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 600;
     display: none;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+    flex-shrink: 0;
 }
 
 .timetravel-banner.active {
     display: flex;
 }
 
-/* Board Container with SVG Overlay */
+/* Board Container with SVG Overlay — Tự co giãn vừa khít chiều cao & rộng mọi màn hình */
 .board-container {
     position: relative;
-    width: min(484px, 56vh, 92vw);
-    height: min(484px, 56vh, 92vw);
+    width: min(470px, calc(100dvh - 280px), 94vw);
+    height: min(470px, calc(100dvh - 280px), 94vw);
+    min-width: 240px;
+    min-height: 240px;
     box-shadow: var(--shadow-lg);
     border-radius: 0.65rem;
     overflow: hidden;
@@ -276,16 +333,27 @@ body:not(.workspace-custom) .custom-only {
     border: 2.5px solid var(--border-thick);
     contain: layout paint;
     transition: width 0.2s ease, height 0.2s ease;
+    flex-shrink: 0;
 }
 
 .board-container.board-large {
-    width: min(540px, 56vh, 94vw);
-    height: min(540px, 56vh, 94vw);
+    width: min(510px, calc(100dvh - 320px), 94vw);
+    height: min(510px, calc(100dvh - 320px), 94vw);
+}
+
+body.workspace-custom .board-container {
+    width: min(450px, calc(100dvh - 285px), 94vw);
+    height: min(450px, calc(100dvh - 285px), 94vw);
+}
+
+body.workspace-custom .board-container.board-large {
+    width: min(490px, calc(100dvh - 325px), 94vw);
+    height: min(490px, calc(100dvh - 325px), 94vw);
 }
 
 .game-meta-wrap.board-large-width,
 .board-controls.board-large-width {
-    max-width: 540px;
+    max-width: min(510px, 94vw);
 }
 
 #sudoku-grid {
@@ -632,32 +700,33 @@ body:not(.workspace-custom) .custom-only {
 /* Controls under board */
 .board-controls {
     width: 100%;
-    max-width: 484px;
+    max-width: min(470px, 94vw);
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.38rem;
+    flex-shrink: 0;
 }
 
 .tool-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.45rem;
+    gap: 0.4rem;
 }
 
 .tool-btn {
-    padding: 0.5rem 0.4rem;
-    border-radius: 0.6rem;
+    padding: 0.4rem 0.35rem;
+    border-radius: 0.55rem;
     border: 1px solid var(--border-thin);
     background: var(--bg-card);
     color: var(--text-main);
     font-weight: 600;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.22rem;
+    gap: 0.16rem;
     position: relative;
     transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
@@ -725,18 +794,18 @@ body:not(.workspace-custom) .custom-only {
 .numpad.numpad-10 .numpad-btn,
 .numpad.numpad-11 .numpad-btn,
 .numpad.numpad-12 .numpad-btn {
-    height: 40px;
-    font-size: 1.05rem;
-    padding-bottom: 5px;
+    height: 36px;
+    font-size: 1rem;
+    padding-bottom: 4px;
 }
 
 .numpad-btn {
-    height: 50px;
-    border-radius: 0.6rem;
+    height: 44px;
+    border-radius: 0.55rem;
     border: 1px solid var(--border-thin);
     background: var(--bg-card);
     color: var(--text-main);
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     font-weight: 700;
     cursor: pointer;
     transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.12s ease, opacity 0.18s ease;
@@ -745,7 +814,7 @@ body:not(.workspace-custom) .custom-only {
     align-items: center;
     justify-content: center;
     position: relative;
-    padding-bottom: 6px;
+    padding-bottom: 5px;
 }
 
 .numpad-btn:hover {
@@ -1669,12 +1738,12 @@ body:not(.workspace-custom) .custom-only {
 
 @media (max-width: 560px) {
     header {
-        padding: 0.45rem 0.75rem;
-        gap: 0.45rem;
+        padding: 0.36rem 0.65rem;
+        gap: 0.35rem;
     }
 
     .brand {
-        gap: 0.45rem;
+        gap: 0.38rem;
     }
 
     .brand-badge,
@@ -1684,51 +1753,77 @@ body:not(.workspace-custom) .custom-only {
 
     body.workspace-classic .layout-container,
     .layout-container {
-        padding: 0.6rem 0.65rem 1rem;
-        gap: 0.75rem;
+        padding: 0.35rem 0.55rem 0.45rem;
     }
 
-    .board-container,
+    .board-container {
+        width: min(94vw, calc(100dvh - 245px), 440px);
+        height: min(94vw, calc(100dvh - 245px), 440px);
+    }
+
     .board-container.board-large {
-        width: min(94vw, 52dvh, 460px);
-        height: min(94vw, 52dvh, 460px);
+        width: min(94vw, calc(100dvh - 285px), 460px);
+        height: min(94vw, calc(100dvh - 285px), 460px);
     }
 
-    .grid-9x9 .cell { font-size: clamp(1rem, 4.7vw, 1.38rem); }
-    .grid-10x10 .cell { font-size: clamp(0.86rem, 3.8vw, 1.12rem); }
-    .grid-11x11 .cell { font-size: clamp(0.78rem, 3.4vw, 1.0rem); }
-    .grid-12x12 .cell { font-size: clamp(0.72rem, 3.0vw, 0.92rem); }
+    body:not(.workspace-classic) .board-container {
+        width: min(94vw, calc(100dvh - 275px), 430px);
+        height: min(94vw, calc(100dvh - 275px), 430px);
+    }
+
+    .grid-9x9 .cell { font-size: clamp(0.95rem, 4.5vw, 1.32rem); }
+    .grid-10x10 .cell { font-size: clamp(0.84rem, 3.7vw, 1.08rem); }
+    .grid-11x11 .cell { font-size: clamp(0.76rem, 3.3vw, 0.96rem); }
+    .grid-12x12 .cell { font-size: clamp(0.7rem, 2.9vw, 0.9rem); }
 
     .classic-size-bar {
-        padding: 0.34rem 0.45rem;
+        padding: 0.28rem 0.42rem;
         justify-content: center;
+        gap: 0.3rem;
     }
 
     .classic-size-label {
-        font-size: 0.7rem;
+        font-size: 0.69rem;
+    }
+
+    .classic-size-pill {
+        padding: 0.18rem 0.42rem;
+        font-size: 0.68rem;
     }
 
     .tool-bar {
-        gap: 0.32rem;
+        gap: 0.28rem;
     }
 
     .tool-btn {
-        padding: 0.42rem 0.25rem;
-        font-size: 0.7rem;
+        padding: 0.34rem 0.2rem;
+        font-size: 0.68rem;
+    }
+
+    .tool-btn svg {
+        width: 15px;
+        height: 15px;
     }
 
     .numpad {
-        gap: 0.24rem;
+        gap: 0.22rem;
     }
 
     .numpad-btn {
-        height: 46px;
-        font-size: 1.12rem;
-        border-radius: 0.5rem;
+        height: 42px;
+        font-size: 1.08rem;
+        border-radius: 0.48rem;
+    }
+
+    .numpad.numpad-10 .numpad-btn,
+    .numpad.numpad-11 .numpad-btn,
+    .numpad.numpad-12 .numpad-btn {
+        height: 35px;
+        font-size: 0.95rem;
     }
 
     .status-bar {
-        font-size: 0.76rem;
+        font-size: 0.74rem;
     }
 
     .modal-card {
