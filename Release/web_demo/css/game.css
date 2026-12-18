@@ -1662,4 +1662,79 @@ body:not(.workspace-custom) .custom-only {
     text-align: left;
 }
 
+/* Mobile & Touch Responsiveness (320px - 560px) */
+.cell {
+    touch-action: manipulation;
+}
+
+@media (max-width: 560px) {
+    header {
+        padding: 0.45rem 0.75rem;
+        gap: 0.45rem;
+    }
+
+    .brand {
+        gap: 0.45rem;
+    }
+
+    .brand-badge,
+    .brand-sep {
+        display: none;
+    }
+
+    body.workspace-classic .layout-container,
+    .layout-container {
+        padding: 0.6rem 0.65rem 1rem;
+        gap: 0.75rem;
+    }
+
+    .board-container,
+    .board-container.board-large {
+        width: min(94vw, 52dvh, 460px);
+        height: min(94vw, 52dvh, 460px);
+    }
+
+    .grid-9x9 .cell { font-size: clamp(1rem, 4.7vw, 1.38rem); }
+    .grid-10x10 .cell { font-size: clamp(0.86rem, 3.8vw, 1.12rem); }
+    .grid-11x11 .cell { font-size: clamp(0.78rem, 3.4vw, 1.0rem); }
+    .grid-12x12 .cell { font-size: clamp(0.72rem, 3.0vw, 0.92rem); }
+
+    .classic-size-bar {
+        padding: 0.34rem 0.45rem;
+        justify-content: center;
+    }
+
+    .classic-size-label {
+        font-size: 0.7rem;
+    }
+
+    .tool-bar {
+        gap: 0.32rem;
+    }
+
+    .tool-btn {
+        padding: 0.42rem 0.25rem;
+        font-size: 0.7rem;
+    }
+
+    .numpad {
+        gap: 0.24rem;
+    }
+
+    .numpad-btn {
+        height: 46px;
+        font-size: 1.12rem;
+        border-radius: 0.5rem;
+    }
+
+    .status-bar {
+        font-size: 0.76rem;
+    }
+
+    .modal-card {
+        max-height: 92dvh;
+    }
+}
+
+
 
