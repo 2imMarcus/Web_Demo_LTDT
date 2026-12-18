@@ -1,20 +1,18 @@
 @echo off
 chcp 65001 >nul
-title Khởi chạy Web Demo - Giải Sudoku bằng Tô màu Đồ thị (HCMUE)
+title Sudoku Graph Lab & Game - Web Server (HCMUE)
 echo =======================================================================
-echo   ĐỒ ÁN LÝ THUYẾT ĐỒ THỊ VÀ ỨNG DỤNG - KHOA CNTT - HCMUE
-echo   SẢN PHẨM DEMO THỰC TẾ: SUDOKU GRAPH COLORING WEB DEMO
+echo   SUDOKU GRAPH LAB ^& GAME - CHE DO WEB SERVER (TRINH DUYET)
+echo   Khoa CNTT - Truong DH Su Pham TP.HCM (HCMUE)
 echo =======================================================================
 echo.
-echo Đang mở giao diện Web Demo tương tác trên trình duyệt mặc định...
-start "" "%~dp0web_demo\index.html"
-echo.
-echo Giao diện Web Demo đã được kích hoạt!
-echo Bạn có thể trực tiếp trải nghiệm 4 chức năng sản phẩm thực tế:
-echo   1. Sinh đề ngẫu nhiên đối xứng tâm 4 cấp độ (Game Generator).
-echo   2. Kiểm tra xung đột thời gian thực trên 20 đỉnh kề (Game Validator).
-echo   3. Thẩm định khả giải và đếm số nghiệm (Solvability Checker).
-echo   4. Gợi ý nước đi sư phạm theo Heuristic DSATUR (Hint Engine).
-echo   5. Mô phỏng giải từng bước (Step-by-step) và Giải siêu tốc (0.01s).
-echo.
-pause
+
+where python >nul 2>nul
+if %errorlevel% neq 0 (
+    echo Khong tim thay Python trong PATH. Dang mo truc tiep file index.html...
+    start "" "%~dp0web_demo\index.html"
+    exit /b 0
+)
+
+python "%~dp0..\run_web_demo.py"
+if %errorlevel% neq 0 pause

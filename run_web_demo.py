@@ -1,27 +1,16 @@
 """
-Tập lệnh mở giao diện Web Demo tương tác đồ án Sudoku Tô màu đồ thị.
+Khởi chạy giao diện Web Demo trên trình duyệt qua máy chủ HTTP cục bộ (Python).
+Hỗ trợ thêm các tham số từ run_app.py như: --port 8080, --lan, --no-browser.
 Khoa CNTT - Trường ĐH Sư Phạm TP.HCM.
 """
 
-import os
 import sys
-import webbrowser
+from run_app import main as run_app_main
 
-def main():
-    root_dir = os.path.dirname(os.path.abspath(__file__))
-    web_demo_path = os.path.join(root_dir, "Release", "web_demo", "index.html")
-    
-    if not os.path.exists(web_demo_path):
-        print(f"Lỗi: Không tìm thấy file {web_demo_path}")
-        sys.exit(1)
-        
-    print("=" * 70)
-    print("  ĐỒ ÁN LÝ THUYẾT ĐỒ THỊ VÀ ỨNG DỤNG - KHOA CNTT - HCMUE")
-    print("  KHỞI CHẠY SẢN PHẨM WEB DEMO TÔ MÀU ĐỒ THỊ SUDOKU")
-    print("=" * 70)
-    print(f"Đang mở tệp: {web_demo_path}")
-    webbrowser.open(f"file:///{os.path.abspath(web_demo_path)}")
-    print("Đã mở giao diện trên trình duyệt mặc định thành công!")
+
+def main() -> None:
+    run_app_main(["--mode", "web", *sys.argv[1:]])
+
 
 if __name__ == "__main__":
     main()
