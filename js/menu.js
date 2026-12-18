@@ -281,10 +281,25 @@ function startClassicModeFromMenu() {
     enterGameMode('classic', selectedClassicDifficulty, selectedClassicSize || '9x9');
 }
 
+function switchMobilePanelTab(tab = 'board', silent = false) {
+    if (!['board', 'left', 'right'].includes(tab)) tab = 'board';
+    document.body.setAttribute('data-mobile-tab', tab);
+    if (!silent) SoundManager.game.modeSwitch();
+    ['board', 'left', 'right'].forEach(t => {
+        document.getElementById(`mob-tab-${t}`)?.classList.toggle('active', t === tab);
+    });
+}
+
 function setWorkspaceBodyClass(mode) {
     currentWorkspaceMode = mode;
     document.body.classList.remove('workspace-classic', 'workspace-algorithm', 'workspace-custom');
     document.body.classList.add(`workspace-${mode}`);
+    switchMobilePanelTab('board', true);
+
+    const leftLbl = document.getElementById('mob-tab-left');
+    const rightLbl = document.getElementById('mob-tab-right');
+    if (leftLbl) leftLbl.textContent = mode === 'custom' ? 'Tạo đề' : 'Thuật toán';
+    if (rightLbl) rightLbl.textContent = mode === 'custom' ? 'Phân tích' : 'Mô phỏng';
 
     const pillEl = document.getElementById('workspace-mode-pill');
     const labels = { classic: 'Cơ bản', custom: 'Tự tạo', algorithm: 'Thuật toán' };
